@@ -1,0 +1,6 @@
+/Users/slitherwing/Desktop/BTS 2/CoursesHippiques/CoursesBO/bin/Debug/CoursesBO.dll
+/Users/slitherwing/Desktop/BTS 2/CoursesHippiques/CoursesBO/bin/Debug/CoursesBO.pdb
+/Users/slitherwing/Desktop/BTS 2/CoursesHippiques/CoursesBO/obj/Debug/CoursesBO.csproj.AssemblyReference.cache
+/Users/slitherwing/Desktop/BTS 2/CoursesHippiques/CoursesBO/obj/Debug/CoursesBO.csproj.CoreCompileInputs.cache
+/Users/slitherwing/Desktop/BTS 2/CoursesHippiques/CoursesBO/obj/Debug/CoursesBO.dll
+/Users/slitherwing/Desktop/BTS 2/CoursesHippiques/CoursesBO/obj/Debug/CoursesBO.pdb

@@ -1,0 +1,9 @@
+/Users/slitherwing/Desktop/BTS 2/CoursesHippiques/CoursesGUI/bin/Debug/CoursesGUI.exe.config
+/Users/slitherwing/Desktop/BTS 2/CoursesHippiques/CoursesGUI/bin/Debug/CoursesGUI.exe
+/Users/slitherwing/Desktop/BTS 2/CoursesHippiques/CoursesGUI/bin/Debug/CoursesGUI.pdb
+/Users/slitherwing/Desktop/BTS 2/CoursesHippiques/CoursesGUI/obj/Debug/CoursesGUI.csproj.AssemblyReference.cache
+/Users/slitherwing/Desktop/BTS 2/CoursesHippiques/CoursesGUI/obj/Debug/CoursesGUI.Properties.Resources.resources
+/Users/slitherwing/Desktop/BTS 2/CoursesHippiques/CoursesGUI/obj/Debug/CoursesGUI.csproj.GenerateResource.cache
+/Users/slitherwing/Desktop/BTS 2/CoursesHippiques/CoursesGUI/obj/Debug/CoursesGUI.csproj.CoreCompileInputs.cache
+/Users/slitherwing/Desktop/BTS 2/CoursesHippiques/CoursesGUI/obj/Debug/CoursesGUI.exe
+/Users/slitherwing/Desktop/BTS 2/CoursesHippiques/CoursesGUI/obj/Debug/CoursesGUI.pdb
