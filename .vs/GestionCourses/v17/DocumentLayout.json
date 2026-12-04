@@ -1,0 +1,84 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\admin\\Desktop\\BTS II\\concep\\Chapitre 1 POO avanc\u00E9\\GestionCourses\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{9DCF9B0C-35F4-47EF-96A3-9C5DB58DEFE2}|CoursesDAL\\CoursesDAL.csproj|c:\\users\\admin\\desktop\\bts ii\\concep\\chapitre 1 poo avanc\u00E9\\gestioncourses\\coursesdal\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9DCF9B0C-35F4-47EF-96A3-9C5DB58DEFE2}|CoursesDAL\\CoursesDAL.csproj|solutionrelative:coursesdal\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC31426B-B59F-4B88-8106-946DF41C131F}|CoursesBO\\CoursesBO.csproj|C:\\Users\\admin\\Desktop\\BTS II\\concep\\Chapitre 1 POO avanc\u00E9\\GestionCourses\\coursesbo\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC31426B-B59F-4B88-8106-946DF41C131F}|CoursesBO\\CoursesBO.csproj|solutionrelative:coursesbo\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{52960964-374F-40E2-BFB3-EE141B2CE13B}|CoursesBLL\\CoursesBLL.csproj|C:\\Users\\admin\\Desktop\\BTS II\\concep\\Chapitre 1 POO avanc\u00E9\\GestionCourses\\coursesbll\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{52960964-374F-40E2-BFB3-EE141B2CE13B}|CoursesBLL\\CoursesBLL.csproj|solutionrelative:coursesbll\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B97F67B0-F695-4BFA-89B5-6BA2EF19F62C}|CoursesGUI\\CoursesGUI.csproj|C:\\Users\\admin\\Desktop\\BTS II\\concep\\Chapitre 1 POO avanc\u00E9\\GestionCourses\\coursesgui\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{B97F67B0-F695-4BFA-89B5-6BA2EF19F62C}|CoursesGUI\\CoursesGUI.csproj|solutionrelative:coursesgui\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Class1.cs",
+              "DocumentMoniker": "C:\\Users\\admin\\Desktop\\BTS II\\concep\\Chapitre 1 POO avanc\u00E9\\GestionCourses\\CoursesDAL\\Class1.cs",
+              "RelativeDocumentMoniker": "CoursesDAL\\Class1.cs",
+              "ToolTip": "C:\\Users\\admin\\Desktop\\BTS II\\concep\\Chapitre 1 POO avanc\u00E9\\GestionCourses\\CoursesDAL\\Class1.cs",
+              "RelativeToolTip": "CoursesDAL\\Class1.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T13:20:47.141Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Class1.cs",
+              "DocumentMoniker": "C:\\Users\\admin\\Desktop\\BTS II\\concep\\Chapitre 1 POO avanc\u00E9\\GestionCourses\\CoursesBO\\Class1.cs",
+              "RelativeDocumentMoniker": "CoursesBO\\Class1.cs",
+              "ToolTip": "C:\\Users\\admin\\Desktop\\BTS II\\concep\\Chapitre 1 POO avanc\u00E9\\GestionCourses\\CoursesBO\\Class1.cs",
+              "RelativeToolTip": "CoursesBO\\Class1.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T13:20:21.137Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Class1.cs",
+              "DocumentMoniker": "C:\\Users\\admin\\Desktop\\BTS II\\concep\\Chapitre 1 POO avanc\u00E9\\GestionCourses\\CoursesBLL\\Class1.cs",
+              "RelativeDocumentMoniker": "CoursesBLL\\Class1.cs",
+              "ToolTip": "C:\\Users\\admin\\Desktop\\BTS II\\concep\\Chapitre 1 POO avanc\u00E9\\GestionCourses\\CoursesBLL\\Class1.cs",
+              "RelativeToolTip": "CoursesBLL\\Class1.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T13:19:40.135Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Form1.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\admin\\Desktop\\BTS II\\concep\\Chapitre 1 POO avanc\u00E9\\GestionCourses\\CoursesGUI\\Form1.cs",
+              "RelativeDocumentMoniker": "CoursesGUI\\Form1.cs",
+              "ToolTip": "C:\\Users\\admin\\Desktop\\BTS II\\concep\\Chapitre 1 POO avanc\u00E9\\GestionCourses\\CoursesGUI\\Form1.cs [Design]",
+              "RelativeToolTip": "CoursesGUI\\Form1.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T13:17:08.41Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
