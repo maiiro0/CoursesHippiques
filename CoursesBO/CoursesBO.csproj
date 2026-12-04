@@ -51,6 +51,9 @@
     <Compile Include="Cheval.cs" />
     <Compile Include="Choix.cs" />
     <Compile Include="Entraineur.cs" />
+    <Compile Include="IChevalDepot.cs" />
+    <Compile Include="IEntraineurDepot.cs" />
+    <Compile Include="IReferentielDepot.cs" />
     <Compile Include="LigneCheval.cs" />
     <Compile Include="LigneEntraineur.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
