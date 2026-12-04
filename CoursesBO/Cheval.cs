@@ -8,16 +8,18 @@ namespace CoursesBO
 {
     public class Cheval
     {
-        private int Id;
-        private int IdCouleur;
-        private int IdSpecialite;
-        private int IdProprietaire;
-        private int IdEntraineur;
-        private string Nom;
-        private string Pere;
-        private string Mere;
-        private DateTime Naissance;
-        private bool EstMale;
+        private int Id { get; set; }
+        private int CourseId { get; set; }
+        private int IdCouleur  { get; set; }
+        private int IdSpecialite { get; set; }
+        private int IdProprietaire { get; set; }
+        private int IdEntraineur { get; set; }
+        private string Nom { get; set; }
+        private string Pere { get; set; }
+        private string Mere { get; set; }
+        private DateTime Naissance { get; set; }
+        private bool EstMale { get; set; }
+        
     }
     
     
