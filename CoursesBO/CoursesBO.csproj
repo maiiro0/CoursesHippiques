@@ -49,8 +49,10 @@
   <ItemGroup>
     <Compile Include="Ages.cs" />
     <Compile Include="Cheval.cs" />
+    <Compile Include="Choix.cs" />
     <Compile Include="Entraineur.cs" />
     <Compile Include="LigneCheval.cs" />
+    <Compile Include="LigneEntraineur.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
