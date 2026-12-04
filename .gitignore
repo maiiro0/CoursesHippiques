@@ -1,2 +1,6 @@
 docs/.DS_Store
 .DS_Store
+
+# Fichiers générés par Visual Studio
+bin/
+obj/
