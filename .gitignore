@@ -1,6 +1,17 @@
 docs/.DS_Store
 .DS_Store
+<<<<<<< HEAD
 
 # Fichiers générés par Visual Studio
 bin/
 obj/
+=======
+.vs/CoursesHippiques/FileContentIndex/4d6b3396-7abd-4f83-abb0-dc380001811b.vsidx
+.vs/CoursesHippiques/FileContentIndex/0bbed56f-0337-42ef-afc2-5760ed3572f7.vsidx
+.vs/CoursesHippiques/FileContentIndex/380530a0-cd6b-4ee4-b7df-a4c66218cdff.vsidx
+.vs/CoursesHippiques/FileContentIndex/d9414cdc-6dcd-4248-b80c-e1e276717c9f.vsidx
+.vs/CoursesHippiques/FileContentIndex/0ca08a81-fc27-4ed2-8b08-ec33283d8dad.vsidx
+.vs/CoursesHippiques/FileContentIndex/9fae69c4-2950-4fef-9f0d-bbaf8c025029.vsidx
+.vs/CoursesHippiques/FileContentIndex/5fbe7c50-7a4a-4d06-a5aa-ccd2eafe0de4.vsidx
+.vs/CoursesHippiques/FileContentIndex/2cdd7f2a-bd94-44ac-9f13-3194585d0dfe.vsidx
+>>>>>>> 3-BDDLecture
