@@ -6,6 +6,7 @@
         /// Variable nécessaire au concepteur.
         /// </summary>
         private System.ComponentModel.IContainer components = null;
+        private System.Windows.Forms.Button btnDeconnexion;
 
         /// <summary>
         /// Nettoyage des ressources utilisées.
@@ -29,9 +30,19 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            this.btnDeconnexion = new System.Windows.Forms.Button();
+            this.SuspendLayout();
+
+            this.btnDeconnexion.Location = new System.Drawing.Point(20, 20);
+            this.btnDeconnexion.Name = "btnDeconnexion";
+            this.btnDeconnexion.Size = new System.Drawing.Size(120, 30);
+            this.btnDeconnexion.Text = "Déconnexion";
+
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.btnDeconnexion);
             this.Text = "Form1";
+            this.ResumeLayout(false);
         }
 
         #endregion
