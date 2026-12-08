@@ -15,7 +15,7 @@ namespace CoursesDAL
         public Compte LireParPseudo(string pseudo)
         {
             string sql = @"
-                   SELECT id_utilisateur, sel, empreinte, iterations
+                   SELECT id_utilisateur, mdp_utilisateur
                    FROM dbo.utilisateur
                    WHERE pseudo_utilisateur = @pseudo";
 
@@ -35,9 +35,7 @@ namespace CoursesDAL
 
                     var compte = new Compte();
                     compte.Id = (int)lecteur["id_utilisateur"];
-                    compte.Sel = (byte[])lecteur["sel"];
-                    compte.Empreinte = (byte[])lecteur["empreinte"];
-                    compte.Iterations = (int)lecteur["iterations"];
+                    compte.MotDePasse = (string)lecteur["mdp_utilisateur"];
 
                     return compte;
                 }
