@@ -1,4 +1,5 @@
-﻿using CoursesBO;
+﻿using CoursesBLL;
+using CoursesBO;
 using CoursesDAL;
 using System;
 using System.Collections.Generic;
@@ -21,8 +22,7 @@ namespace CoursesGUI
 
         private void FrmChevaux_Load(object sender, EventArgs e)
         {
-            // Ouvrir la fenêtre depuis le menu déclenche la lecture de la liste.
-            // Le test évite cette lecture quand on dessine le formulaire dans Visual Studio.
+            // Le test évite la lecture en base quand on dessine le formulaire dans Visual Studio.
             if (!DesignMode)
             {
                 ChargerChevaux();
@@ -33,10 +33,13 @@ namespace CoursesGUI
         {
             try
             {
-                ChevalDepot depot = new ChevalDepot();
-                List<LigneCheval> Chevaux = depot.Lister();
-                // Chaque Ligne Chevaux alimente une ligne de la grille
-                dgvChevaux.DataSource = Chevaux;
+                // La GUI ne parle qu'à la BLL (jamais directement à la DAL).
+                List<LigneCheval> chevaux = GestionChevaux.GetChevaux();
+                dgvChevaux.DataSource = chevaux;
+
+                // L'identifiant sert à retrouver le cheval, inutile de l'afficher.
+                if (dgvChevaux.Columns["Id"] != null)
+                    dgvChevaux.Columns["Id"].Visible = false;
             }
             catch (Exception ex)
             {
@@ -47,7 +50,7 @@ namespace CoursesGUI
         private void btnAjouterCheval_Click(object sender, EventArgs e)
         {
             // null ouvre une fiche vierge. OK signifie que l'ajout a été enregistré
-            // et que la grille peut être relue en base pour afficher le nouvel entraîneur.
+            // et que la grille peut être relue en base pour afficher le nouveau cheval.
             FrmAjoutChevaux details = new FrmAjoutChevaux(null);
             if (details.ShowDialog() == DialogResult.OK)
             {
@@ -57,13 +60,26 @@ namespace CoursesGUI
 
         private void btnModifierCheval_Click(object sender, EventArgs e)
         {
-            if (dgvChevaux.SelectedRows.Count > 0)
+            if (dgvChevaux.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Sélectionnez un cheval à modifier", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            try
             {
                 int idCheval = ((LigneCheval)dgvChevaux.SelectedRows[0].DataBoundItem).Id;
-                ChevalDepot depot = new ChevalDepot();
-                // La grille contient un résumé. On relit la fiche par son identifiant
-                // pour récupérer aussi la civilité et la date de naissance.
-                Cheval cheval = depot.Lire(idCheval);
+
+                // La grille contient un résumé (libellés). On relit la fiche complète
+                // pour récupérer les identifiants, le sexe, le père et la mère.
+                Cheval cheval = GestionChevaux.GetCheval(idCheval);
+
+                if (cheval == null)
+                {
+                    MessageBox.Show("Ce cheval n'existe plus. La liste va être actualisée.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    ChargerChevaux();
+                    return;
+                }
 
                 FrmAjoutChevaux details = new FrmAjoutChevaux(cheval);
                 if (details.ShowDialog() == DialogResult.OK)
@@ -71,40 +87,38 @@ namespace CoursesGUI
                     ChargerChevaux();
                 }
             }
-            else
+            catch (Exception ex)
             {
-                MessageBox.Show("Sélectionnez un cheval à modifier", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Erreur: " + ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void btnSupprimerCheval_Click(object sender, EventArgs e)
         {
-            if (dgvChevaux.SelectedRows.Count > 0)
-            {
-                int idCheval = ((LigneCheval)dgvChevaux.SelectedRows[0].DataBoundItem).Id;
-
-                if (MessageBox.Show("Êtes-vous sûr de vouloir supprimer ce cheval ?", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-                {
-                    try
-                    {
-                        ChevalDepot depot = new ChevalDepot();
-                        // SQL refuse la suppression si un cheval référence cet entraîneur.
-                        // La grille est actualisée uniquement si le dépôt a terminé la suppression.
-                        depot.Supprimer(idCheval);
-                        ChargerChevaux();
-                        MessageBox.Show("Cheval supprimé avec succès", "Succès", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show("Erreur: " + ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
-                }
-            }
-            else
+            if (dgvChevaux.SelectedRows.Count == 0)
             {
                 MessageBox.Show("Sélectionnez un cheval à supprimer", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            int idCheval = ((LigneCheval)dgvChevaux.SelectedRows[0].DataBoundItem).Id;
+
+            if (MessageBox.Show("Êtes-vous sûr de vouloir supprimer ce cheval ?", "Confirmation",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                try
+                {
+                    // SQL refuse la suppression si le cheval est engagé dans une course
+                    // (le dépôt transforme alors l'erreur en RegleMetierException).
+                    GestionChevaux.SupprimerCheval(idCheval);
+                    ChargerChevaux();
+                    MessageBox.Show("Cheval supprimé avec succès", "Succès", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Erreur: " + ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
         }
-
     }
 }

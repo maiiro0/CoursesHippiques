@@ -2,15 +2,8 @@
 {
     partial class FrmAjoutChevaux
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,269 +15,262 @@
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            this.lblSexe = new System.Windows.Forms.Label();
-            this.txtNom = new System.Windows.Forms.TextBox();
             this.lblNom = new System.Windows.Forms.Label();
-            this.btnAnnuler = new System.Windows.Forms.Button();
-            this.btnValider = new System.Windows.Forms.Button();
-            this.monthCalendar1 = new System.Windows.Forms.MonthCalendar();
-            this.lblNaissance = new System.Windows.Forms.Label();
-            this.SelectSexe = new System.Windows.Forms.ComboBox();
-            this.SelectPere = new System.Windows.Forms.ComboBox();
+            this.txtNom = new System.Windows.Forms.TextBox();
             this.lblPere = new System.Windows.Forms.Label();
-            this.SelectMere = new System.Windows.Forms.ComboBox();
+            this.txtPere = new System.Windows.Forms.TextBox();
             this.lblMere = new System.Windows.Forms.Label();
-            this.SelectCouleur = new System.Windows.Forms.ComboBox();
+            this.txtMere = new System.Windows.Forms.TextBox();
+            this.lblNaissance = new System.Windows.Forms.Label();
+            this.dtpNaissance = new System.Windows.Forms.DateTimePicker();
+            this.lblSexe = new System.Windows.Forms.Label();
+            this.rdoMale = new System.Windows.Forms.RadioButton();
+            this.rdoFemelle = new System.Windows.Forms.RadioButton();
             this.lblCouleur = new System.Windows.Forms.Label();
-            this.SelectSpecialite = new System.Windows.Forms.ComboBox();
+            this.cboCouleur = new System.Windows.Forms.ComboBox();
             this.lblSpecialite = new System.Windows.Forms.Label();
-            this.SelectProprietaire = new System.Windows.Forms.ComboBox();
+            this.cboSpecialite = new System.Windows.Forms.ComboBox();
             this.lblProprietaire = new System.Windows.Forms.Label();
-            this.SelectEntraineur = new System.Windows.Forms.ComboBox();
+            this.cboProprietaire = new System.Windows.Forms.ComboBox();
             this.lblEntraineur = new System.Windows.Forms.Label();
+            this.cboEntraineur = new System.Windows.Forms.ComboBox();
+            this.btnValider = new System.Windows.Forms.Button();
+            this.btnAnnuler = new System.Windows.Forms.Button();
             this.SuspendLayout();
-            // 
-            // lblSexe
-            // 
-            this.lblSexe.AutoSize = true;
-            this.lblSexe.Location = new System.Drawing.Point(82, 453);
-            this.lblSexe.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblSexe.Name = "lblSexe";
-            this.lblSexe.Size = new System.Drawing.Size(44, 16);
-            this.lblSexe.TabIndex = 38;
-            this.lblSexe.Text = "Sexe :";
-            // 
-            // txtNom
-            // 
-            this.txtNom.Location = new System.Drawing.Point(181, 133);
-            this.txtNom.Margin = new System.Windows.Forms.Padding(4);
-            this.txtNom.Name = "txtNom";
-            this.txtNom.Size = new System.Drawing.Size(262, 22);
-            this.txtNom.TabIndex = 26;
-            // 
-            // lblNom
-            // 
-            this.lblNom.AutoSize = true;
-            this.lblNom.Location = new System.Drawing.Point(82, 133);
-            this.lblNom.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblNom.Name = "lblNom";
-            this.lblNom.Size = new System.Drawing.Size(42, 16);
-            this.lblNom.TabIndex = 36;
-            this.lblNom.Text = "Nom :";
-            // 
-            // btnAnnuler
-            // 
-            this.btnAnnuler.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnAnnuler.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnAnnuler.Location = new System.Drawing.Point(781, 56);
-            this.btnAnnuler.Margin = new System.Windows.Forms.Padding(4);
-            this.btnAnnuler.Name = "btnAnnuler";
-            this.btnAnnuler.Size = new System.Drawing.Size(107, 31);
-            this.btnAnnuler.TabIndex = 34;
-            this.btnAnnuler.Text = "Annuler";
-            this.btnAnnuler.UseVisualStyleBackColor = true;
-            // 
+
             // btnValider
-            // 
-            this.btnValider.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnValider.Location = new System.Drawing.Point(661, 56);
-            this.btnValider.Margin = new System.Windows.Forms.Padding(4);
+            this.btnValider.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.btnValider.Location = new System.Drawing.Point(430, 12);
             this.btnValider.Name = "btnValider";
-            this.btnValider.Size = new System.Drawing.Size(107, 31);
-            this.btnValider.TabIndex = 33;
+            this.btnValider.Size = new System.Drawing.Size(80, 25);
+            this.btnValider.TabIndex = 12;
             this.btnValider.Text = "Valider";
             this.btnValider.UseVisualStyleBackColor = true;
-            // 
-            // monthCalendar1
-            // 
-            this.monthCalendar1.Location = new System.Drawing.Point(181, 191);
-            this.monthCalendar1.Name = "monthCalendar1";
-            this.monthCalendar1.TabIndex = 40;
-            // 
-            // lblNaissance
-            // 
-            this.lblNaissance.AutoSize = true;
-            this.lblNaissance.Location = new System.Drawing.Point(82, 191);
-            this.lblNaissance.Name = "lblNaissance";
-            this.lblNaissance.Size = new System.Drawing.Size(78, 16);
-            this.lblNaissance.TabIndex = 41;
-            this.lblNaissance.Text = "Naissance :";
-            // 
-            // SelectSexe
-            // 
-            this.SelectSexe.FormattingEnabled = true;
-            this.SelectSexe.Location = new System.Drawing.Point(181, 453);
-            this.SelectSexe.Name = "SelectSexe";
-            this.SelectSexe.Size = new System.Drawing.Size(262, 24);
-            this.SelectSexe.TabIndex = 43;
-            // 
-            // SelectPere
-            // 
-            this.SelectPere.FormattingEnabled = true;
-            this.SelectPere.Location = new System.Drawing.Point(626, 133);
-            this.SelectPere.Name = "SelectPere";
-            this.SelectPere.Size = new System.Drawing.Size(262, 24);
-            this.SelectPere.TabIndex = 45;
-            // 
+            this.btnValider.Click += new System.EventHandler(this.btnValider_Click);
+
+            // btnAnnuler
+            this.btnAnnuler.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.btnAnnuler.Location = new System.Drawing.Point(520, 12);
+            this.btnAnnuler.Name = "btnAnnuler";
+            this.btnAnnuler.Size = new System.Drawing.Size(80, 25);
+            this.btnAnnuler.TabIndex = 13;
+            this.btnAnnuler.Text = "Annuler";
+            this.btnAnnuler.UseVisualStyleBackColor = true;
+            this.btnAnnuler.Click += new System.EventHandler(this.btnAnnuler_Click);
+
+            // lblNom
+            this.lblNom.AutoSize = true;
+            this.lblNom.Location = new System.Drawing.Point(20, 58);
+            this.lblNom.Name = "lblNom";
+            this.lblNom.Size = new System.Drawing.Size(35, 13);
+            this.lblNom.TabIndex = 20;
+            this.lblNom.Text = "Nom :";
+
+            // txtNom
+            this.txtNom.Location = new System.Drawing.Point(100, 55);
+            this.txtNom.MaxLength = 50;
+            this.txtNom.Name = "txtNom";
+            this.txtNom.Size = new System.Drawing.Size(200, 20);
+            this.txtNom.TabIndex = 0;
+
             // lblPere
-            // 
             this.lblPere.AutoSize = true;
-            this.lblPere.Location = new System.Drawing.Point(527, 133);
-            this.lblPere.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblPere.Location = new System.Drawing.Point(20, 98);
             this.lblPere.Name = "lblPere";
-            this.lblPere.Size = new System.Drawing.Size(42, 16);
-            this.lblPere.TabIndex = 44;
-            this.lblPere.Text = "Pere :";
-            // 
-            // SelectMere
-            // 
-            this.SelectMere.FormattingEnabled = true;
-            this.SelectMere.Location = new System.Drawing.Point(626, 191);
-            this.SelectMere.Name = "SelectMere";
-            this.SelectMere.Size = new System.Drawing.Size(262, 24);
-            this.SelectMere.TabIndex = 47;
-            // 
+            this.lblPere.Size = new System.Drawing.Size(35, 13);
+            this.lblPere.TabIndex = 21;
+            this.lblPere.Text = "Père :";
+
+            // txtPere
+            this.txtPere.Location = new System.Drawing.Point(100, 95);
+            this.txtPere.MaxLength = 50;
+            this.txtPere.Name = "txtPere";
+            this.txtPere.Size = new System.Drawing.Size(200, 20);
+            this.txtPere.TabIndex = 1;
+
             // lblMere
-            // 
             this.lblMere.AutoSize = true;
-            this.lblMere.Location = new System.Drawing.Point(527, 191);
-            this.lblMere.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblMere.Location = new System.Drawing.Point(20, 138);
             this.lblMere.Name = "lblMere";
-            this.lblMere.Size = new System.Drawing.Size(44, 16);
-            this.lblMere.TabIndex = 46;
-            this.lblMere.Text = "Mere :";
-            // 
-            // SelectCouleur
-            // 
-            this.SelectCouleur.FormattingEnabled = true;
-            this.SelectCouleur.Location = new System.Drawing.Point(626, 250);
-            this.SelectCouleur.Name = "SelectCouleur";
-            this.SelectCouleur.Size = new System.Drawing.Size(262, 24);
-            this.SelectCouleur.TabIndex = 49;
-            // 
+            this.lblMere.Size = new System.Drawing.Size(37, 13);
+            this.lblMere.TabIndex = 22;
+            this.lblMere.Text = "Mère :";
+
+            // txtMere
+            this.txtMere.Location = new System.Drawing.Point(100, 135);
+            this.txtMere.MaxLength = 50;
+            this.txtMere.Name = "txtMere";
+            this.txtMere.Size = new System.Drawing.Size(200, 20);
+            this.txtMere.TabIndex = 2;
+
+            // lblNaissance
+            this.lblNaissance.AutoSize = true;
+            this.lblNaissance.Location = new System.Drawing.Point(20, 178);
+            this.lblNaissance.Name = "lblNaissance";
+            this.lblNaissance.Size = new System.Drawing.Size(61, 13);
+            this.lblNaissance.TabIndex = 23;
+            this.lblNaissance.Text = "Naissance :";
+
+            // dtpNaissance
+            this.dtpNaissance.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpNaissance.Location = new System.Drawing.Point(100, 175);
+            this.dtpNaissance.Name = "dtpNaissance";
+            this.dtpNaissance.Size = new System.Drawing.Size(200, 20);
+            this.dtpNaissance.TabIndex = 3;
+
+            // lblSexe
+            this.lblSexe.AutoSize = true;
+            this.lblSexe.Location = new System.Drawing.Point(20, 218);
+            this.lblSexe.Name = "lblSexe";
+            this.lblSexe.Size = new System.Drawing.Size(36, 13);
+            this.lblSexe.TabIndex = 24;
+            this.lblSexe.Text = "Sexe :";
+
+            // rdoMale
+            this.rdoMale.AutoSize = true;
+            this.rdoMale.Location = new System.Drawing.Point(100, 216);
+            this.rdoMale.Name = "rdoMale";
+            this.rdoMale.Size = new System.Drawing.Size(48, 17);
+            this.rdoMale.TabIndex = 4;
+            this.rdoMale.TabStop = true;
+            this.rdoMale.Text = "Mâle";
+            this.rdoMale.UseVisualStyleBackColor = true;
+
+            // rdoFemelle
+            this.rdoFemelle.AutoSize = true;
+            this.rdoFemelle.Location = new System.Drawing.Point(170, 216);
+            this.rdoFemelle.Name = "rdoFemelle";
+            this.rdoFemelle.Size = new System.Drawing.Size(62, 17);
+            this.rdoFemelle.TabIndex = 5;
+            this.rdoFemelle.Text = "Femelle";
+            this.rdoFemelle.UseVisualStyleBackColor = true;
+
             // lblCouleur
-            // 
             this.lblCouleur.AutoSize = true;
-            this.lblCouleur.Location = new System.Drawing.Point(527, 250);
-            this.lblCouleur.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblCouleur.Location = new System.Drawing.Point(340, 58);
             this.lblCouleur.Name = "lblCouleur";
-            this.lblCouleur.Size = new System.Drawing.Size(59, 16);
-            this.lblCouleur.TabIndex = 48;
+            this.lblCouleur.Size = new System.Drawing.Size(49, 13);
+            this.lblCouleur.TabIndex = 25;
             this.lblCouleur.Text = "Couleur :";
-            // 
-            // SelectSpecialite
-            // 
-            this.SelectSpecialite.FormattingEnabled = true;
-            this.SelectSpecialite.Location = new System.Drawing.Point(626, 310);
-            this.SelectSpecialite.Name = "SelectSpecialite";
-            this.SelectSpecialite.Size = new System.Drawing.Size(262, 24);
-            this.SelectSpecialite.TabIndex = 51;
-            // 
+
+            // cboCouleur
+            this.cboCouleur.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboCouleur.FormattingEnabled = true;
+            this.cboCouleur.Location = new System.Drawing.Point(420, 55);
+            this.cboCouleur.Name = "cboCouleur";
+            this.cboCouleur.Size = new System.Drawing.Size(180, 21);
+            this.cboCouleur.TabIndex = 6;
+
             // lblSpecialite
-            // 
             this.lblSpecialite.AutoSize = true;
-            this.lblSpecialite.Location = new System.Drawing.Point(527, 310);
-            this.lblSpecialite.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblSpecialite.Location = new System.Drawing.Point(340, 98);
             this.lblSpecialite.Name = "lblSpecialite";
-            this.lblSpecialite.Size = new System.Drawing.Size(73, 16);
-            this.lblSpecialite.TabIndex = 50;
+            this.lblSpecialite.Size = new System.Drawing.Size(58, 13);
+            this.lblSpecialite.TabIndex = 26;
             this.lblSpecialite.Text = "Spécialité :";
-            // 
-            // SelectProprietaire
-            // 
-            this.SelectProprietaire.FormattingEnabled = true;
-            this.SelectProprietaire.Location = new System.Drawing.Point(626, 382);
-            this.SelectProprietaire.Name = "SelectProprietaire";
-            this.SelectProprietaire.Size = new System.Drawing.Size(262, 24);
-            this.SelectProprietaire.TabIndex = 53;
-            // 
+
+            // cboSpecialite
+            this.cboSpecialite.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboSpecialite.FormattingEnabled = true;
+            this.cboSpecialite.Location = new System.Drawing.Point(420, 95);
+            this.cboSpecialite.Name = "cboSpecialite";
+            this.cboSpecialite.Size = new System.Drawing.Size(180, 21);
+            this.cboSpecialite.TabIndex = 7;
+
             // lblProprietaire
-            // 
             this.lblProprietaire.AutoSize = true;
-            this.lblProprietaire.Location = new System.Drawing.Point(527, 382);
-            this.lblProprietaire.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblProprietaire.Location = new System.Drawing.Point(340, 138);
             this.lblProprietaire.Name = "lblProprietaire";
-            this.lblProprietaire.Size = new System.Drawing.Size(83, 16);
-            this.lblProprietaire.TabIndex = 52;
+            this.lblProprietaire.Size = new System.Drawing.Size(67, 13);
+            this.lblProprietaire.TabIndex = 27;
             this.lblProprietaire.Text = "Propriétaire :";
-            // 
-            // SelectEntraineur
-            // 
-            this.SelectEntraineur.FormattingEnabled = true;
-            this.SelectEntraineur.Location = new System.Drawing.Point(626, 450);
-            this.SelectEntraineur.Name = "SelectEntraineur";
-            this.SelectEntraineur.Size = new System.Drawing.Size(262, 24);
-            this.SelectEntraineur.TabIndex = 55;
-            // 
+
+            // cboProprietaire
+            this.cboProprietaire.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboProprietaire.FormattingEnabled = true;
+            this.cboProprietaire.Location = new System.Drawing.Point(420, 135);
+            this.cboProprietaire.Name = "cboProprietaire";
+            this.cboProprietaire.Size = new System.Drawing.Size(180, 21);
+            this.cboProprietaire.TabIndex = 8;
+
             // lblEntraineur
-            // 
             this.lblEntraineur.AutoSize = true;
-            this.lblEntraineur.Location = new System.Drawing.Point(527, 450);
-            this.lblEntraineur.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblEntraineur.Location = new System.Drawing.Point(340, 178);
             this.lblEntraineur.Name = "lblEntraineur";
-            this.lblEntraineur.Size = new System.Drawing.Size(73, 16);
-            this.lblEntraineur.TabIndex = 54;
-            this.lblEntraineur.Text = "Entraineur :";
-            // 
+            this.lblEntraineur.Size = new System.Drawing.Size(60, 13);
+            this.lblEntraineur.TabIndex = 28;
+            this.lblEntraineur.Text = "Entraîneur :";
+
+            // cboEntraineur
+            this.cboEntraineur.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboEntraineur.FormattingEnabled = true;
+            this.cboEntraineur.Location = new System.Drawing.Point(420, 175);
+            this.cboEntraineur.Name = "cboEntraineur";
+            this.cboEntraineur.Size = new System.Drawing.Size(180, 21);
+            this.cboEntraineur.TabIndex = 9;
+
             // FrmAjoutChevaux
-            // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AcceptButton = this.btnValider;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(978, 572);
-            this.Controls.Add(this.SelectEntraineur);
+            this.CancelButton = this.btnAnnuler;
+            this.ClientSize = new System.Drawing.Size(620, 260);
+            this.Controls.Add(this.cboEntraineur);
             this.Controls.Add(this.lblEntraineur);
-            this.Controls.Add(this.SelectProprietaire);
+            this.Controls.Add(this.cboProprietaire);
             this.Controls.Add(this.lblProprietaire);
-            this.Controls.Add(this.SelectSpecialite);
+            this.Controls.Add(this.cboSpecialite);
             this.Controls.Add(this.lblSpecialite);
-            this.Controls.Add(this.SelectCouleur);
+            this.Controls.Add(this.cboCouleur);
             this.Controls.Add(this.lblCouleur);
-            this.Controls.Add(this.SelectMere);
-            this.Controls.Add(this.lblMere);
-            this.Controls.Add(this.SelectPere);
-            this.Controls.Add(this.lblPere);
-            this.Controls.Add(this.SelectSexe);
-            this.Controls.Add(this.lblNaissance);
-            this.Controls.Add(this.monthCalendar1);
+            this.Controls.Add(this.rdoFemelle);
+            this.Controls.Add(this.rdoMale);
             this.Controls.Add(this.lblSexe);
+            this.Controls.Add(this.dtpNaissance);
+            this.Controls.Add(this.lblNaissance);
+            this.Controls.Add(this.txtMere);
+            this.Controls.Add(this.lblMere);
+            this.Controls.Add(this.txtPere);
+            this.Controls.Add(this.lblPere);
             this.Controls.Add(this.txtNom);
             this.Controls.Add(this.lblNom);
             this.Controls.Add(this.btnAnnuler);
             this.Controls.Add(this.btnValider);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "FrmAjoutChevaux";
-            this.Text = "FrmAjoutChevaux";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "Détails cheval";
             this.Load += new System.EventHandler(this.FrmAjoutChevaux_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
-
         }
 
         #endregion
-        private System.Windows.Forms.Label lblSexe;
-        private System.Windows.Forms.TextBox txtNom;
+
         private System.Windows.Forms.Label lblNom;
-        private System.Windows.Forms.Button btnAnnuler;
-        private System.Windows.Forms.Button btnValider;
-        private System.Windows.Forms.MonthCalendar monthCalendar1;
-        private System.Windows.Forms.Label lblNaissance;
-        private System.Windows.Forms.ComboBox SelectSexe;
-        private System.Windows.Forms.ComboBox SelectPere;
+        private System.Windows.Forms.TextBox txtNom;
         private System.Windows.Forms.Label lblPere;
-        private System.Windows.Forms.ComboBox SelectMere;
+        private System.Windows.Forms.TextBox txtPere;
         private System.Windows.Forms.Label lblMere;
-        private System.Windows.Forms.ComboBox SelectCouleur;
+        private System.Windows.Forms.TextBox txtMere;
+        private System.Windows.Forms.Label lblNaissance;
+        private System.Windows.Forms.DateTimePicker dtpNaissance;
+        private System.Windows.Forms.Label lblSexe;
+        private System.Windows.Forms.RadioButton rdoMale;
+        private System.Windows.Forms.RadioButton rdoFemelle;
         private System.Windows.Forms.Label lblCouleur;
-        private System.Windows.Forms.ComboBox SelectSpecialite;
+        private System.Windows.Forms.ComboBox cboCouleur;
         private System.Windows.Forms.Label lblSpecialite;
-        private System.Windows.Forms.ComboBox SelectProprietaire;
+        private System.Windows.Forms.ComboBox cboSpecialite;
         private System.Windows.Forms.Label lblProprietaire;
-        private System.Windows.Forms.ComboBox SelectEntraineur;
+        private System.Windows.Forms.ComboBox cboProprietaire;
         private System.Windows.Forms.Label lblEntraineur;
+        private System.Windows.Forms.ComboBox cboEntraineur;
+        private System.Windows.Forms.Button btnValider;
+        private System.Windows.Forms.Button btnAnnuler;
     }
 }

@@ -3,32 +3,20 @@
   "WorkspaceRootPath": "C:\\Users\\admin\\Desktop\\BTS II\\Projet\\CoursesHippiques\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{B97F67B0-F695-4BFA-89B5-6BA2EF19F62C}|CoursesGUI\\CoursesGUI.csproj|c:\\users\\admin\\desktop\\bts ii\\projet\\courseshippiques\\coursesgui\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{B97F67B0-F695-4BFA-89B5-6BA2EF19F62C}|CoursesGUI\\CoursesGUI.csproj|solutionrelative:coursesgui\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{B97F67B0-F695-4BFA-89B5-6BA2EF19F62C}|CoursesGUI\\CoursesGUI.csproj|c:\\users\\admin\\desktop\\bts ii\\projet\\courseshippiques\\coursesgui\\frmajoutchevaux.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{B97F67B0-F695-4BFA-89B5-6BA2EF19F62C}|CoursesGUI\\CoursesGUI.csproj|solutionrelative:coursesgui\\frmajoutchevaux.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B97F67B0-F695-4BFA-89B5-6BA2EF19F62C}|CoursesGUI\\CoursesGUI.csproj|c:\\users\\admin\\desktop\\bts ii\\projet\\courseshippiques\\coursesgui\\form2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{B97F67B0-F695-4BFA-89B5-6BA2EF19F62C}|CoursesGUI\\CoursesGUI.csproj|solutionrelative:coursesgui\\form2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{B97F67B0-F695-4BFA-89B5-6BA2EF19F62C}|CoursesGUI\\CoursesGUI.csproj|c:\\users\\admin\\desktop\\bts ii\\projet\\courseshippiques\\coursesgui\\frmajoutchevaux.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B97F67B0-F695-4BFA-89B5-6BA2EF19F62C}|CoursesGUI\\CoursesGUI.csproj|solutionrelative:coursesgui\\frmajoutchevaux.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B97F67B0-F695-4BFA-89B5-6BA2EF19F62C}|CoursesGUI\\CoursesGUI.csproj|c:\\users\\admin\\desktop\\bts ii\\projet\\courseshippiques\\coursesgui\\frmconnexion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{B97F67B0-F695-4BFA-89B5-6BA2EF19F62C}|CoursesGUI\\CoursesGUI.csproj|solutionrelative:coursesgui\\frmconnexion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{B97F67B0-F695-4BFA-89B5-6BA2EF19F62C}|CoursesGUI\\CoursesGUI.csproj|c:\\users\\admin\\desktop\\bts ii\\projet\\courseshippiques\\coursesgui\\frmchevaux.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{B97F67B0-F695-4BFA-89B5-6BA2EF19F62C}|CoursesGUI\\CoursesGUI.csproj|solutionrelative:coursesgui\\frmchevaux.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9DCF9B0C-35F4-47EF-96A3-9C5DB58DEFE2}|CoursesDAL\\CoursesDAL.csproj|c:\\users\\admin\\desktop\\bts ii\\projet\\courseshippiques\\coursesdal\\referentieldepot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9DCF9B0C-35F4-47EF-96A3-9C5DB58DEFE2}|CoursesDAL\\CoursesDAL.csproj|solutionrelative:coursesdal\\referentieldepot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9DCF9B0C-35F4-47EF-96A3-9C5DB58DEFE2}|CoursesDAL\\CoursesDAL.csproj|c:\\users\\admin\\desktop\\bts ii\\projet\\courseshippiques\\coursesdal\\chevaldepot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9DCF9B0C-35F4-47EF-96A3-9C5DB58DEFE2}|CoursesDAL\\CoursesDAL.csproj|solutionrelative:coursesdal\\chevaldepot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{52960964-374F-40E2-BFB3-EE141B2CE13B}|CoursesBLL\\CoursesBLL.csproj|c:\\users\\admin\\desktop\\bts ii\\projet\\courseshippiques\\coursesbll\\gestionchevaux.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{52960964-374F-40E2-BFB3-EE141B2CE13B}|CoursesBLL\\CoursesBLL.csproj|solutionrelative:coursesbll\\gestionchevaux.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9DCF9B0C-35F4-47EF-96A3-9C5DB58DEFE2}|CoursesDAL\\CoursesDAL.csproj|c:\\users\\admin\\desktop\\bts ii\\projet\\courseshippiques\\coursesdal\\connexionsql.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9DCF9B0C-35F4-47EF-96A3-9C5DB58DEFE2}|CoursesDAL\\CoursesDAL.csproj|solutionrelative:coursesdal\\connexionsql.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B97F67B0-F695-4BFA-89B5-6BA2EF19F62C}|CoursesGUI\\CoursesGUI.csproj|c:\\users\\admin\\desktop\\bts ii\\projet\\courseshippiques\\coursesgui\\frmchevaux.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B97F67B0-F695-4BFA-89B5-6BA2EF19F62C}|CoursesGUI\\CoursesGUI.csproj|solutionrelative:coursesgui\\frmchevaux.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -38,98 +26,60 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 2,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Form1.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\admin\\Desktop\\BTS II\\Projet\\CoursesHippiques\\CoursesGUI\\Form1.cs",
-              "RelativeDocumentMoniker": "CoursesGUI\\Form1.cs",
-              "ToolTip": "C:\\Users\\admin\\Desktop\\BTS II\\Projet\\CoursesHippiques\\CoursesGUI\\Form1.cs [Design]",
-              "RelativeToolTip": "CoursesGUI\\Form1.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-09T16:48:11.971Z",
-              "EditorCaption": " [Design]"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Form2.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\admin\\Desktop\\BTS II\\Projet\\CoursesHippiques\\CoursesGUI\\Form2.cs",
-              "RelativeDocumentMoniker": "CoursesGUI\\Form2.cs",
-              "ToolTip": "C:\\Users\\admin\\Desktop\\BTS II\\Projet\\CoursesHippiques\\CoursesGUI\\Form2.cs [Design]",
-              "RelativeToolTip": "CoursesGUI\\Form2.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-09T16:47:48.608Z",
-              "EditorCaption": " [Design]"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "FrmConnexion.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\admin\\Desktop\\BTS II\\Projet\\CoursesHippiques\\CoursesGUI\\FrmConnexion.cs",
-              "RelativeDocumentMoniker": "CoursesGUI\\FrmConnexion.cs",
-              "ToolTip": "C:\\Users\\admin\\Desktop\\BTS II\\Projet\\CoursesHippiques\\CoursesGUI\\FrmConnexion.cs [Design]",
-              "RelativeToolTip": "CoursesGUI\\FrmConnexion.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-09T16:47:42.493Z",
-              "EditorCaption": " [Design]"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "ConnexionSql.cs",
-              "DocumentMoniker": "C:\\Users\\admin\\Desktop\\BTS II\\Projet\\CoursesHippiques\\CoursesDAL\\ConnexionSql.cs",
-              "RelativeDocumentMoniker": "CoursesDAL\\ConnexionSql.cs",
-              "ToolTip": "C:\\Users\\admin\\Desktop\\BTS II\\Projet\\CoursesHippiques\\CoursesDAL\\ConnexionSql.cs",
-              "RelativeToolTip": "CoursesDAL\\ConnexionSql.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAdAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-09T15:27:30.556Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "ReferentielDepot.cs",
-              "DocumentMoniker": "C:\\Users\\admin\\Desktop\\BTS II\\Projet\\CoursesHippiques\\CoursesDAL\\ReferentielDepot.cs",
-              "RelativeDocumentMoniker": "CoursesDAL\\ReferentielDepot.cs",
-              "ToolTip": "C:\\Users\\admin\\Desktop\\BTS II\\Projet\\CoursesHippiques\\CoursesDAL\\ReferentielDepot.cs*",
-              "RelativeToolTip": "CoursesDAL\\ReferentielDepot.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACwAAAArAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-09T15:24:22.327Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "ChevalDepot.cs",
-              "DocumentMoniker": "C:\\Users\\admin\\Desktop\\BTS II\\Projet\\CoursesHippiques\\CoursesDAL\\ChevalDepot.cs",
-              "RelativeDocumentMoniker": "CoursesDAL\\ChevalDepot.cs",
-              "ToolTip": "C:\\Users\\admin\\Desktop\\BTS II\\Projet\\CoursesHippiques\\CoursesDAL\\ChevalDepot.cs",
-              "RelativeToolTip": "CoursesDAL\\ChevalDepot.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-09T15:15:03.813Z",
-              "EditorCaption": ""
-            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "GestionChevaux.cs",
-              "DocumentMoniker": "C:\\Users\\admin\\Desktop\\BTS II\\Projet\\CoursesHippiques\\CoursesBLL\\GestionChevaux.cs",
-              "RelativeDocumentMoniker": "CoursesBLL\\GestionChevaux.cs",
-              "ToolTip": "C:\\Users\\admin\\Desktop\\BTS II\\Projet\\CoursesHippiques\\CoursesBLL\\GestionChevaux.cs",
-              "RelativeToolTip": "CoursesBLL\\GestionChevaux.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACcAAAAJAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "FrmAjoutChevaux.cs",
+              "DocumentMoniker": "C:\\Users\\admin\\Desktop\\BTS II\\Projet\\CoursesHippiques\\CoursesGUI\\FrmAjoutChevaux.cs",
+              "RelativeDocumentMoniker": "CoursesGUI\\FrmAjoutChevaux.cs",
+              "ToolTip": "C:\\Users\\admin\\Desktop\\BTS II\\Projet\\CoursesHippiques\\CoursesGUI\\FrmAjoutChevaux.cs*",
+              "RelativeToolTip": "CoursesGUI\\FrmAjoutChevaux.cs*",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAmwBUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-09T15:13:12.351Z",
+              "WhenOpened": "2026-12-09T19:32:01.644Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "FrmAjoutChevaux.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\admin\\Desktop\\BTS II\\Projet\\CoursesHippiques\\CoursesGUI\\FrmAjoutChevaux.cs",
+              "RelativeDocumentMoniker": "CoursesGUI\\FrmAjoutChevaux.cs",
+              "ToolTip": "C:\\Users\\admin\\Desktop\\BTS II\\Projet\\CoursesHippiques\\CoursesGUI\\FrmAjoutChevaux.cs [Design]*",
+              "RelativeToolTip": "CoursesGUI\\FrmAjoutChevaux.cs [Design]*",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T19:30:16.511Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "FrmChevaux.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\admin\\Desktop\\BTS II\\Projet\\CoursesHippiques\\CoursesGUI\\FrmChevaux.cs",
+              "RelativeDocumentMoniker": "CoursesGUI\\FrmChevaux.cs",
+              "ToolTip": "C:\\Users\\admin\\Desktop\\BTS II\\Projet\\CoursesHippiques\\CoursesGUI\\FrmChevaux.cs [Design]*",
+              "RelativeToolTip": "CoursesGUI\\FrmChevaux.cs [Design]*",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T19:30:12.774Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "FrmChevaux.cs",
+              "DocumentMoniker": "C:\\Users\\admin\\Desktop\\BTS II\\Projet\\CoursesHippiques\\CoursesGUI\\FrmChevaux.cs",
+              "RelativeDocumentMoniker": "CoursesGUI\\FrmChevaux.cs",
+              "ToolTip": "C:\\Users\\admin\\Desktop\\BTS II\\Projet\\CoursesHippiques\\CoursesGUI\\FrmChevaux.cs*",
+              "RelativeToolTip": "CoursesGUI\\FrmChevaux.cs*",
+              "ViewState": "AgIAADkAAAAAAAAAAAA7wGsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T19:09:43.314Z",
               "EditorCaption": ""
             }
           ]
