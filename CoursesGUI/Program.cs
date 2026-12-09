@@ -12,8 +12,12 @@ namespace CoursesGUI
     /// = c'est le premier code qui s'exécute
     internal static class Program
     {
+        [STAThread]
         static void Main()
         {
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+            
             try
             {
                 // ===== TEST DE CONNEXION À LA BASE DE DONNÉES =====

@@ -48,6 +48,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ChevalDepot.cs" />
     <Compile Include="ConnexionSql.cs" />
     <Compile Include="CoursesDAO.cs" />
     <Compile Include="EntraineurDepot.cs" />

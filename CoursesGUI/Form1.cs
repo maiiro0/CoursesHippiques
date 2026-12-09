@@ -21,7 +21,11 @@ namespace CoursesGUI
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            ChargerEntraineurs();
+            // Ne charger les données que si on n'est pas en mode design
+            if (!DesignMode)
+            {
+                ChargerEntraineurs();
+            }
         }
 
         private void ChargerEntraineurs()
@@ -51,7 +55,7 @@ namespace CoursesGUI
         {
             if (dgvEntraineurs.SelectedRows.Count > 0)
             {
-                int idEntraineur = (int)dgvEntraineurs.SelectedRows[0].Cells[0].Value;
+                int idEntraineur = ((LigneEntraineur)dgvEntraineurs.SelectedRows[0].DataBoundItem).Id;
                 EntraineurDepot depot = new EntraineurDepot();
                 Entraineur entraineur = depot.Lire(idEntraineur);
                 
@@ -71,7 +75,7 @@ namespace CoursesGUI
         {
             if (dgvEntraineurs.SelectedRows.Count > 0)
             {
-                int idEntraineur = (int)dgvEntraineurs.SelectedRows[0].Cells[0].Value;
+                int idEntraineur = ((LigneEntraineur)dgvEntraineurs.SelectedRows[0].DataBoundItem).Id;
                 
                 if (MessageBox.Show("Êtes-vous sûr de vouloir supprimer cet entraîneur ?", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {

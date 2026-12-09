@@ -2,9 +2,10 @@
   "ExpandedNodes": [
     "",
     "\\CoursesBLL",
+    "\\CoursesBO",
     "\\CoursesDAL",
     "\\CoursesGUI"
   ],
-  "SelectedNode": "\\CoursesGUI\\App.config",
+  "SelectedNode": "\\CoursesGUI\\Program.cs",
   "PreviewInSolutionExplorer": false
 }

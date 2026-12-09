@@ -7,24 +7,60 @@
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CoursesGUI\\Program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\Form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CoursesGUI\\Form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\Form2.Designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CoursesGUI\\Form2.Designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\Form2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CoursesGUI\\Form2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\xampp\\htdocs\\CoursesHippiques\\CoursesDAL\\EntraineurDepot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CoursesDAL\\EntraineurDepot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\Form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CoursesGUI\\Form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\xampp\\htdocs\\CoursesHippiques\\CoursesDAL\\CoursesDAO.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CoursesDAL\\CoursesDAO.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\xampp\\htdocs\\CoursesHippiques\\CoursesDAL\\CoursesDAL.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CoursesDAL\\CoursesDAL.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\CoursesGUI.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CoursesGUI\\CoursesGUI.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\Form1.Designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CoursesGUI\\Form1.Designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\xampp\\htdocs\\CoursesHippiques\\CoursesDAL\\CoursesDAL.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CoursesDAL\\CoursesDAL.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\Form2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CoursesGUI\\Form2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\xampp\\htdocs\\CoursesHippiques\\CoursesBLL\\Class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CoursesBLL\\Class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\xampp\\htdocs\\CoursesHippiques\\CoursesBO\\LigneCheval.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CoursesBO\\LigneCheval.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\xampp\\htdocs\\CoursesHippiques\\CoursesBO\\Entraineur.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CoursesBO\\Entraineur.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\xampp\\htdocs\\CoursesHippiques\\CoursesBO\\CoursesBO.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CoursesBO\\CoursesBO.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\xampp\\htdocs\\CoursesHippiques\\CoursesBO\\Ages.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CoursesBO\\Ages.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\xampp\\htdocs\\CoursesHippiques\\CoursesBLL\\CoursesBLL.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CoursesBLL\\CoursesBLL.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\App.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
@@ -35,20 +71,8 @@
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CoursesDAL\\ConnexionSql.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\xampp\\htdocs\\CoursesHippiques\\CoursesDAL\\CoursesDAO.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CoursesDAL\\CoursesDAO.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\xampp\\htdocs\\CoursesHippiques\\CoursesBO\\Entraineur.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CoursesBO\\Entraineur.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\xampp\\htdocs\\CoursesHippiques\\CoursesBO\\IEntraineurDepot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CoursesBO\\IEntraineurDepot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\xampp\\htdocs\\CoursesHippiques\\CoursesDAL\\EntraineurDepot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CoursesDAL\\EntraineurDepot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -58,34 +82,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 8,
+          "SelectedChildIndex": 5,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Form2.cs",
-              "DocumentMoniker": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\Form2.cs",
-              "RelativeDocumentMoniker": "CoursesGUI\\Form2.cs",
-              "ToolTip": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\Form2.cs",
-              "RelativeToolTip": "CoursesGUI\\Form2.cs",
-              "ViewState": "AgIAADgAAAAAAAAAAAAmwEEAAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T10:51:00.136Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Form2.Designer.cs",
-              "DocumentMoniker": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\Form2.Designer.cs",
-              "RelativeDocumentMoniker": "CoursesGUI\\Form2.Designer.cs",
-              "ToolTip": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\Form2.Designer.cs",
-              "RelativeToolTip": "CoursesGUI\\Form2.Designer.cs",
-              "ViewState": "AgIAAF0AAAAAAAAAAAAuwHYAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T10:50:46.546Z",
-              "EditorCaption": ""
-            },
             {
               "$type": "Document",
               "DocumentIndex": 5,
@@ -94,53 +92,27 @@
               "RelativeDocumentMoniker": "CoursesDAL\\CoursesDAL.csproj",
               "ToolTip": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesDAL\\CoursesDAL.csproj",
               "RelativeToolTip": "CoursesDAL\\CoursesDAL.csproj",
-              "ViewState": "AgIAACAAAAAAAAAAAAAIwDYAAAAOAAAAAAAAAA==",
+              "ViewState": "AgIAACAAAAAAAAAAAAAIwDUAAAAsAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
               "WhenOpened": "2026-12-08T10:43:16.557Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Form1.Designer.cs",
-              "DocumentMoniker": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\Form1.Designer.cs",
-              "RelativeDocumentMoniker": "CoursesGUI\\Form1.Designer.cs",
-              "ToolTip": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\Form1.Designer.cs",
-              "RelativeToolTip": "CoursesGUI\\Form1.Designer.cs",
-              "ViewState": "AgIAAD4AAAAAAAAAAAAgwBYAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T10:14:19.391Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 1,
               "Title": "Form1.cs",
               "DocumentMoniker": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\Form1.cs",
               "RelativeDocumentMoniker": "CoursesGUI\\Form1.cs",
               "ToolTip": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\Form1.cs",
               "RelativeToolTip": "CoursesGUI\\Form1.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAADwAAAAAAAAAAAAAACEAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-08T10:14:14.061Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "IEntraineurDepot.cs",
-              "DocumentMoniker": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesBO\\IEntraineurDepot.cs",
-              "RelativeDocumentMoniker": "CoursesBO\\IEntraineurDepot.cs",
-              "ToolTip": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesBO\\IEntraineurDepot.cs",
-              "RelativeToolTip": "CoursesBO\\IEntraineurDepot.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAA8AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T10:10:21.827Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 11,
               "Title": "Entraineur.cs",
               "DocumentMoniker": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesBO\\Entraineur.cs",
               "RelativeDocumentMoniker": "CoursesBO\\Entraineur.cs",
@@ -148,20 +120,32 @@
               "RelativeToolTip": "CoursesBO\\Entraineur.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T10:10:06.99Z",
+              "WhenOpened": "2026-12-08T10:10:06.99Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Form2.Designer.cs",
+              "DocumentMoniker": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\Form2.Designer.cs",
+              "RelativeDocumentMoniker": "CoursesGUI\\Form2.Designer.cs",
+              "ToolTip": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\Form2.Designer.cs",
+              "RelativeToolTip": "CoursesGUI\\Form2.Designer.cs",
+              "ViewState": "AgIAAOgAAAAAAAAAAAAqwAkBAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T10:50:46.546Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "EntraineurDepot.cs",
-              "DocumentMoniker": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesDAL\\EntraineurDepot.cs",
-              "RelativeDocumentMoniker": "CoursesDAL\\EntraineurDepot.cs",
-              "ToolTip": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesDAL\\EntraineurDepot.cs",
-              "RelativeToolTip": "CoursesDAL\\EntraineurDepot.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAgAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T10:06:10.276Z",
+              "DocumentIndex": 6,
+              "Title": "CoursesGUI.csproj",
+              "DocumentMoniker": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\CoursesGUI.csproj",
+              "RelativeDocumentMoniker": "CoursesGUI\\CoursesGUI.csproj",
+              "ToolTip": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\CoursesGUI.csproj",
+              "RelativeToolTip": "CoursesGUI\\CoursesGUI.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-12-09T07:45:58.992Z",
               "EditorCaption": ""
             },
             {
@@ -172,40 +156,27 @@
               "RelativeDocumentMoniker": "CoursesGUI\\Program.cs",
               "ToolTip": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\Program.cs",
               "RelativeToolTip": "CoursesGUI\\Program.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAcwBgAAAAgAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAABDAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-07T15:43:57.518Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "ConnexionSql.cs",
-              "DocumentMoniker": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesDAL\\ConnexionSql.cs",
-              "RelativeDocumentMoniker": "CoursesDAL\\ConnexionSql.cs",
-              "ToolTip": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesDAL\\ConnexionSql.cs",
-              "RelativeToolTip": "CoursesDAL\\ConnexionSql.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAqAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-07T15:43:51.485Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "App.config",
-              "DocumentMoniker": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\App.config",
-              "RelativeDocumentMoniker": "CoursesGUI\\App.config",
-              "ToolTip": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\App.config",
-              "RelativeToolTip": "CoursesGUI\\App.config",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
-              "WhenOpened": "2026-12-07T15:43:44.652Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 8,
+              "Title": "Form2.cs",
+              "DocumentMoniker": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\Form2.cs",
+              "RelativeDocumentMoniker": "CoursesGUI\\Form2.cs",
+              "ToolTip": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\Form2.cs",
+              "RelativeToolTip": "CoursesGUI\\Form2.cs",
+              "ViewState": "AgIAADsAAAAAAAAAAAAqwH8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T10:51:00.136Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
               "Title": "CoursesDAO.cs",
               "DocumentMoniker": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesDAL\\CoursesDAO.cs",
               "RelativeDocumentMoniker": "CoursesDAL\\CoursesDAO.cs",
@@ -215,6 +186,128 @@
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T13:52:35.746Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "EntraineurDepot.cs",
+              "DocumentMoniker": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesDAL\\EntraineurDepot.cs",
+              "RelativeDocumentMoniker": "CoursesDAL\\EntraineurDepot.cs",
+              "ToolTip": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesDAL\\EntraineurDepot.cs",
+              "RelativeToolTip": "CoursesDAL\\EntraineurDepot.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAABMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T10:06:10.276Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Form1.Designer.cs",
+              "DocumentMoniker": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\Form1.Designer.cs",
+              "RelativeDocumentMoniker": "CoursesGUI\\Form1.Designer.cs",
+              "ToolTip": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\Form1.Designer.cs",
+              "RelativeToolTip": "CoursesGUI\\Form1.Designer.cs",
+              "ViewState": "AgIAAF8AAAAAAAAAAAAqwJYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T10:14:19.391Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Ages.cs",
+              "DocumentMoniker": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesBO\\Ages.cs",
+              "RelativeDocumentMoniker": "CoursesBO\\Ages.cs",
+              "ToolTip": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesBO\\Ages.cs",
+              "RelativeToolTip": "CoursesBO\\Ages.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T07:46:04.652Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "CoursesBLL.csproj",
+              "DocumentMoniker": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesBLL\\CoursesBLL.csproj",
+              "RelativeDocumentMoniker": "CoursesBLL\\CoursesBLL.csproj",
+              "ToolTip": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesBLL\\CoursesBLL.csproj",
+              "RelativeToolTip": "CoursesBLL\\CoursesBLL.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-12-09T07:46:06.984Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Class1.cs",
+              "DocumentMoniker": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesBLL\\Class1.cs",
+              "RelativeDocumentMoniker": "CoursesBLL\\Class1.cs",
+              "ToolTip": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesBLL\\Class1.cs",
+              "RelativeToolTip": "CoursesBLL\\Class1.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T07:46:08.117Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "CoursesBO.csproj",
+              "DocumentMoniker": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesBO\\CoursesBO.csproj",
+              "RelativeDocumentMoniker": "CoursesBO\\CoursesBO.csproj",
+              "ToolTip": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesBO\\CoursesBO.csproj",
+              "RelativeToolTip": "CoursesBO\\CoursesBO.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-12-09T07:46:11.898Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "LigneCheval.cs",
+              "DocumentMoniker": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesBO\\LigneCheval.cs",
+              "RelativeDocumentMoniker": "CoursesBO\\LigneCheval.cs",
+              "ToolTip": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesBO\\LigneCheval.cs",
+              "RelativeToolTip": "CoursesBO\\LigneCheval.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T07:46:15.293Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "IEntraineurDepot.cs",
+              "DocumentMoniker": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesBO\\IEntraineurDepot.cs",
+              "RelativeDocumentMoniker": "CoursesBO\\IEntraineurDepot.cs",
+              "ToolTip": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesBO\\IEntraineurDepot.cs",
+              "RelativeToolTip": "CoursesBO\\IEntraineurDepot.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T10:10:21.827Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "ConnexionSql.cs",
+              "DocumentMoniker": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesDAL\\ConnexionSql.cs",
+              "RelativeDocumentMoniker": "CoursesDAL\\ConnexionSql.cs",
+              "ToolTip": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesDAL\\ConnexionSql.cs",
+              "RelativeToolTip": "CoursesDAL\\ConnexionSql.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T15:43:51.485Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "App.config",
+              "DocumentMoniker": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\App.config",
+              "RelativeDocumentMoniker": "CoursesGUI\\App.config",
+              "ToolTip": "C:\\xampp\\htdocs\\CoursesHippiques\\CoursesGUI\\App.config",
+              "RelativeToolTip": "CoursesGUI\\App.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-12-07T15:43:44.652Z"
             }
           ]
         }
