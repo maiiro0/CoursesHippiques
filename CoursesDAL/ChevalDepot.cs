@@ -12,13 +12,9 @@ namespace CoursesDAL
     {
         private readonly ConnexionSql db;
 
-        public ChevalDepot()
+        public ChevalDepot(ConnexionSql db)
         {
-            var cfg = ConfigurationManager.ConnectionStrings["Courses"];
-            if (cfg == null)
-                throw new Exception("Connexion 'Courses' non trouvée dans App.config");
-
-            db = new ConnexionSql(cfg.ConnectionString);
+            this.db = db;
         }
 
         private const string RequeteBase = @"
@@ -85,10 +81,133 @@ namespace CoursesDAL
             return chevaux;
         }
 
-        // Ces quatre opérations du module chevaux restent à implémenter. La fiche entraîneur utilise la lecture en liste.
-        public Cheval Lire(int id) { throw new NotImplementedException(); }
-        public int Ajouter(Cheval cheval) { throw new NotImplementedException(); }
-        public void Modifier(Cheval cheval) { throw new NotImplementedException(); }
-        public void Supprimer(int id) { throw new NotImplementedException(); }
+        // Relit un cheval avec ses quatre identifiants ; null s'il n'existe plus
+        public Cheval Lire(int id)
+        {
+            using (SqlConnection cn = db.Ouvrir())
+            using (SqlCommand cmd = cn.CreateCommand())
+            {
+                cmd.CommandText = @"SELECT id_cheval, nom_cheval, date_naissance_cheval, sexe_cheval,
+                                           nom_pere_cheval, nom_mere_cheval, id_couleur, id_specialite,
+                                           id_proprietaire, id_entraineur
+                                    FROM dbo.cheval WHERE id_cheval = @id";
+                cmd.Parameters.AddWithValue("@id", id);
+
+                using (SqlDataReader monReader = cmd.ExecuteReader())
+                {
+                    if (!monReader.Read()) return null;
+                    byte sexe = (byte)monReader["sexe_cheval"];       // TINYINT => byte
+                    if (sexe > 1)
+                        throw new InvalidOperationException("Valeur inattendue pour sexe_cheval : " + sexe);
+
+                    Cheval unCheval = new Cheval();
+                    unCheval.Id = (int)monReader["id_cheval"];
+                    unCheval.Nom = monReader["nom_cheval"].ToString();
+                    unCheval.Naissance = (DateTime)monReader["date_naissance_cheval"];
+                    unCheval.EstMale = (sexe == 1);
+                    unCheval.Pere = monReader["nom_pere_cheval"].ToString();
+                    unCheval.Mere = monReader["nom_mere_cheval"].ToString();
+                    unCheval.IdCouleur = (int)monReader["id_couleur"];
+                    unCheval.IdSpecialite = (int)monReader["id_specialite"];
+                    unCheval.IdProprietaire = (int)monReader["id_proprietaire"];
+                    unCheval.IdEntraineur = (int)monReader["id_entraineur"];
+                    return unCheval;
+                }
+            }
+
+        }
+
+        private static RegleMetierException ReferenceRefusee(SqlException ex)
+        {
+            return new RegleMetierException(
+                "Une des valeurs choisies (couleur, spécialité, propriétaire ou entraîneur) n'existe plus.", null, ex);
+        }
+
+        // Cette méthode insert un cheval passé en paramètre dans la BD
+        public int Ajouter(Cheval unCheval)
+        {
+            try
+            {
+                using (SqlConnection cn = db.Ouvrir())
+                using (SqlCommand cmd = cn.CreateCommand())
+                { 
+                    cmd.CommandText = @"INSERT dbo.cheval
+                        (nom_cheval, date_naissance_cheval, sexe_cheval, nom_pere_cheval, nom_mere_cheval,
+                        id_couleur, id_specialite, id_proprietaire, id_entraineur)
+                        OUTPUT INSERTED.id_cheval
+                        VALUES (@nom, @date, @sexe, @pere, @mere, @couleur, @spec, @proprio, @ent)";
+                    cmd.Parameters.AddWithValue("@nom", unCheval.Nom.Trim());
+                    cmd.Parameters.AddWithValue("@date", unCheval.Naissance.Date);
+                    cmd.Parameters.AddWithValue("@sexe", (byte)(unCheval.EstMale ? 1 : 0));
+                    cmd.Parameters.AddWithValue("@pere", unCheval.Pere.Trim());
+                    cmd.Parameters.AddWithValue("@mere", unCheval.Mere.Trim());
+                    cmd.Parameters.AddWithValue("@couleur", unCheval.IdCouleur);
+                    cmd.Parameters.AddWithValue("@spec", unCheval.IdSpecialite);
+                    cmd.Parameters.AddWithValue("@proprio", unCheval.IdProprietaire);
+                    cmd.Parameters.AddWithValue("@ent", unCheval.IdEntraineur);
+                    return (int)cmd.ExecuteScalar();
+                }
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == 547) throw ReferenceRefusee(ex);   // clé étrangère refusée
+                throw;
+            }
+        }
+
+        // Cette méthode modifie un cheval passé en paramètre dans la BD
+        public void Modifier(Cheval unCheval)
+        {
+            try
+            {
+                using (SqlConnection cn = db.Ouvrir())
+                using (SqlCommand cmd = cn.CreateCommand())
+                {
+                    cmd.CommandText = @"UPDATE dbo.cheval SET nom_cheval = @nom, date_naissance_cheval = @date,
+                    sexe_cheval = @sexe, nom_pere_cheval = @pere, nom_mere_cheval = @mere,
+                    id_couleur = @couleur, id_specialite = @spec, id_proprietaire = @proprio,
+                    id_entraineur = @ent
+                    WHERE id_cheval = @id";
+                    cmd.Parameters.AddWithValue("@nom", unCheval.Nom.Trim());
+                    cmd.Parameters.AddWithValue("@date", unCheval.Naissance.Date);
+                    cmd.Parameters.AddWithValue("@sexe", (byte)(unCheval.EstMale ? 1 : 0));
+                    cmd.Parameters.AddWithValue("@pere", unCheval.Pere.Trim());
+                    cmd.Parameters.AddWithValue("@mere", unCheval.Mere.Trim());
+                    cmd.Parameters.AddWithValue("@couleur", unCheval.IdCouleur);
+                    cmd.Parameters.AddWithValue("@spec", unCheval.IdSpecialite);
+                    cmd.Parameters.AddWithValue("@proprio", unCheval.IdProprietaire);
+                    cmd.Parameters.AddWithValue("@ent", unCheval.IdEntraineur);
+                    cmd.Parameters.AddWithValue("@id", unCheval.Id);
+                    if (cmd.ExecuteNonQuery() == 0)                 // on attend exactement une ligne
+                        throw new RegleMetierException("Ce cheval n'existe plus. La liste va être actualisée.");
+                }
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == 547) throw ReferenceRefusee(ex);
+                throw;
+            }
+        }
+
+        // Cette méthode supprime de la BD un utilisateur dont l'id est passé en paramètre
+        public void Supprimer(int id)
+        {
+            try
+            {
+                using (SqlConnection cn = db.Ouvrir())
+                using (SqlCommand cmd = cn.CreateCommand())
+                {
+                    cmd.CommandText = "DELETE FROM dbo.cheval WHERE id_cheval = @id";
+                    cmd.Parameters.AddWithValue("@id", id);
+                    cmd.ExecuteNonQuery();
+                }
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == 547)                                // FK_engager_cheval
+                    throw new RegleMetierException("Ce cheval est engagé dans une course.", null, ex);
+                throw;
+            }
+        }
     }
 }

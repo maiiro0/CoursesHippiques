@@ -13,6 +13,7 @@ namespace CoursesGUI
             // Le Designer crée les boutons. On relie ensuite chaque clic à son action.
             InitializeComponent();
             btnEntraineurs.Click += OuvrirEntraineurs;
+            btnChevaux.Click += OuvrirChevaux;
             btnDeconnexion.Click += Deconnecter;
         }
 
@@ -30,6 +31,17 @@ namespace CoursesGUI
         {
             ReconnexionDemandee = true;
             Close();
+        }
+
+        private void OuvrirChevaux(object sender, EventArgs e)
+        {
+            using (var liste = new FrmChevaux())
+            {
+                // ShowDialog(this) garde le menu en attente pendant la consultation.
+                // Fermer la liste rend la main au menu avec la même session.
+                liste.ShowDialog(this);
+            }
+
         }
     }
 }

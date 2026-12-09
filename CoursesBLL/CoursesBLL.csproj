@@ -4,7 +4,7 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>52960964-374f-40e2-bfb3-ee141b2ce13b</ProjectGuid>
+    <ProjectGuid>{52960964-374F-40E2-BFB3-EE141B2CE13B}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>CoursesBLL</RootNamespace>
@@ -31,24 +31,19 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="System"/>
-    
-    <Reference Include="System.Core"/>
-    <Reference Include="System.Xml.Linq"/>
-    <Reference Include="System.Data.DataSetExtensions"/>
-    
-    
-    <Reference Include="Microsoft.CSharp"/>
-    
-    <Reference Include="System.Data"/>
-    
-    <Reference Include="System.Net.Http"/>
-    
-    <Reference Include="System.Xml"/>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
     <!-- Le service décide si le compte peut entrer. SessionUtilisateur conserve son identifiant jusqu'à la déconnexion. -->
     <Compile Include="AuthentificationService.cs" />
+    <Compile Include="GestionChevaux.cs" />
     <Compile Include="SessionUtilisateur.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -57,6 +52,10 @@
       <Project>{bc31426b-b59f-4b88-8106-946df41c131f}</Project>
       <Name>CoursesBO</Name>
     </ProjectReference>
+    <ProjectReference Include="..\CoursesDAL\CoursesDAL.csproj">
+      <Project>{9dcf9b0c-35f4-47ef-96a3-9c5db58defe2}</Project>
+      <Name>CoursesDAL</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
- </Project>
+</Project>
