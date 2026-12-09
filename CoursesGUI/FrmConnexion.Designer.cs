@@ -69,6 +69,7 @@ namespace CoursesGUI
             this.txtMotDePasse.TabIndex = 1;
             this.txtMotDePasse.UseSystemPasswordChar = true;
 
+            // Le clic lance la vérification. Seul le code de FrmConnexion.cs peut ensuite renvoyer OK.
             this.btnConnexion.DialogResult = DialogResult.None;
             this.btnConnexion.Location = new Point(20, 140);
             this.btnConnexion.Name = "btnConnexion";

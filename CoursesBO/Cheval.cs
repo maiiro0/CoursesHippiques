@@ -10,6 +10,8 @@ namespace CoursesBO
         public bool EstMale { get; set; }
         public string Pere { get; set; }
         public string Mere { get; set; }
+        // Ces identifiants correspondent aux liens de la table cheval.
+        // La grille présente les libellés et les noms au moyen d'un objet LigneCheval.
         public int IdCouleur { get; set; }
         public int IdSpecialite { get; set; }
         public int IdProprietaire { get; set; }

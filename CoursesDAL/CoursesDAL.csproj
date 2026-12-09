@@ -32,30 +32,31 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System"/>
-    
     <Reference Include="System.Core"/>
     <Reference Include="System.Xml.Linq"/>
     <Reference Include="System.Data.DataSetExtensions"/>
-    
-    
     <Reference Include="Microsoft.CSharp"/>
-    
     <Reference Include="System.Data"/>
-    
     <Reference Include="System.Net.Http"/>
-    
     <Reference Include="System.Xml"/>
-  </ItemGroup>
-  <ItemGroup>
-    <Compile Include="CompteDepotSql.cs" />
-    <Compile Include="ConnexionSql.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
+    <!-- Les dépôts lisent l'entrée Courses de l'application avec ConfigurationManager. -->
+    <Reference Include="System.Configuration"/>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\CoursesBO\CoursesBO.csproj">
-      <Project>{bc31426b-b59f-4b88-8106-946df41c131f}</Project>
+      <Project>bc31426b-b59f-4b88-8106-946df41c131f</Project>
       <Name>CoursesBO</Name>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup>
+    <!-- La fusion réunit les fichiers des deux branches dans la même bibliothèque :
+         CompteDepotSql lit les comptes, EntraineurDepot gère les entraîneurs et ChevalDepot lit leurs chevaux. -->
+    <Compile Include="ChevalDepot.cs" />
+    <Compile Include="CompteDepotSql.cs" />
+    <Compile Include="ConnexionSql.cs" />
+    <Compile Include="CoursesDAO.cs" />
+    <Compile Include="EntraineurDepot.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
- </Project>
+</Project>

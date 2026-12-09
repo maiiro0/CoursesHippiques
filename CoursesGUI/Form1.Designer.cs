@@ -1,11 +1,14 @@
 ﻿namespace CoursesGUI
 {
+    // Les deux branches utilisaient le nom Form1 pour deux fenêtres différentes.
+    // Form1 reste le menu. La grille et ses boutons sont regroupés dans FrmEntraineurs.
     partial class Form1
     {
         /// <summary>
         /// Variable nécessaire au concepteur.
         /// </summary>
         private System.ComponentModel.IContainer components = null;
+        private System.Windows.Forms.Button btnEntraineurs;
         private System.Windows.Forms.Button btnDeconnexion;
 
         /// <summary>
@@ -30,22 +33,30 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            this.btnEntraineurs = new System.Windows.Forms.Button();
             this.btnDeconnexion = new System.Windows.Forms.Button();
             this.SuspendLayout();
 
-            this.btnDeconnexion.Location = new System.Drawing.Point(20, 20);
+            this.btnEntraineurs.Location = new System.Drawing.Point(20, 20);
+            this.btnEntraineurs.Name = "btnEntraineurs";
+            this.btnEntraineurs.Size = new System.Drawing.Size(120, 30);
+            this.btnEntraineurs.TabIndex = 0;
+            this.btnEntraineurs.Text = "Entraîneurs";
+
+            this.btnDeconnexion.Location = new System.Drawing.Point(155, 20);
             this.btnDeconnexion.Name = "btnDeconnexion";
             this.btnDeconnexion.Size = new System.Drawing.Size(120, 30);
+            this.btnDeconnexion.TabIndex = 1;
             this.btnDeconnexion.Text = "Déconnexion";
 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(295, 70);
+            this.Controls.Add(this.btnEntraineurs);
             this.Controls.Add(this.btnDeconnexion);
-            this.Text = "Form1";
+            this.Text = "Menu principal";
             this.ResumeLayout(false);
         }
 
         #endregion
     }
 }
-

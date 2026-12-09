@@ -15,6 +15,7 @@ namespace CoursesBLL
 
         public bool Connecter(string pseudo, string secret)
         {
+            // On enlève toute session précédente avant l'essai. Un refus laisse ainsi la session fermée.
             session.Fermer();
 
             if (string.IsNullOrWhiteSpace(pseudo) || string.IsNullOrEmpty(secret))
@@ -23,12 +24,14 @@ namespace CoursesBLL
             }
 
             pseudo = pseudo.Trim();
+            // La colonne pseudo_utilisateur accepte 50 caractères. Une saisie plus longue est refusée ici.
             if (pseudo.Length > 50)
             {
                 return false;
             }
 
             Compte compte = depot.LireParPseudo(pseudo);
+            // Le dépôt renvoie null si aucun utilisateur ne porte ce pseudo.
             if (compte == null)
             {
                 return false;
@@ -39,6 +42,7 @@ namespace CoursesBLL
                 return false;
             }
 
+            // Seul l'identifiant du compte est conservé dans la session après vérification du mot de passe.
             session.Ouvrir(compte.Id);
             return true;
         }
