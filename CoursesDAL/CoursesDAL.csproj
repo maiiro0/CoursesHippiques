@@ -48,7 +48,9 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <!-- La fiche entraîneur utilise ChevalDepot pour lister ses chevaux. CompteDepotSql sert à la connexion. -->
     <Compile Include="ChevalDepot.cs" />
+    <Compile Include="CompteDepotSql.cs" />
     <Compile Include="ConnexionSql.cs" />
     <Compile Include="CoursesDAO.cs" />
     <Compile Include="EntraineurDepot.cs" />
