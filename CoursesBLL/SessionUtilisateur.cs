@@ -4,7 +4,7 @@ namespace CoursesBLL
 {
     public class SessionUtilisateur
     {
-        // int? -> peut contenir un entier ou un null, selon que l'utilisateur est connecté ou pas
+        // int? permet de représenter les deux états : l'identifiant du compte connecté, ou null.
         public int? IdUtilisateur { get; private set; }
 
         internal void Ouvrir(int id)
@@ -17,7 +17,7 @@ namespace CoursesBLL
             IdUtilisateur = null;
         }
 
-        // renvoi une erreur si l'utilisateur n'est pas connecter
+        // Un appelant qui exige un utilisateur connecté reçoit une exception si la session est fermée.
         public void ExigerConnexion()
         {
             if (IdUtilisateur == null)

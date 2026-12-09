@@ -16,7 +16,8 @@ namespace CoursesGUI
 
         private void FrmEntraineurs_Load(object sender, EventArgs e)
         {
-            // Ne charger les données que si on n'est pas en mode design
+            // Ouvrir la fenêtre depuis le menu déclenche la lecture de la liste.
+            // Le test évite cette lecture quand on dessine le formulaire dans Visual Studio.
             if (!DesignMode)
             {
                 ChargerEntraineurs();
@@ -29,6 +30,7 @@ namespace CoursesGUI
             {
                 EntraineurDepot depot = new EntraineurDepot();
                 List<LigneEntraineur> entraineurs = depot.Lister();
+                // Chaque LigneEntraineur alimente une ligne de la grille, y compris le nombre de chevaux.
                 dgvEntraineurs.DataSource = entraineurs;
             }
             catch (Exception ex)
@@ -39,6 +41,8 @@ namespace CoursesGUI
 
         private void btnAjouter_Click(object sender, EventArgs e)
         {
+            // null ouvre une fiche vierge. OK signifie que l'ajout a été enregistré
+            // et que la grille peut être relue en base pour afficher le nouvel entraîneur.
             Form2 details = new Form2(null);
             if (details.ShowDialog() == DialogResult.OK)
             {
@@ -52,6 +56,8 @@ namespace CoursesGUI
             {
                 int idEntraineur = ((LigneEntraineur)dgvEntraineurs.SelectedRows[0].DataBoundItem).Id;
                 EntraineurDepot depot = new EntraineurDepot();
+                // La grille contient un résumé. On relit la fiche par son identifiant
+                // pour récupérer aussi la civilité et la date de naissance.
                 Entraineur entraineur = depot.Lire(idEntraineur);
 
                 Form2 details = new Form2(entraineur);
@@ -77,6 +83,8 @@ namespace CoursesGUI
                     try
                     {
                         EntraineurDepot depot = new EntraineurDepot();
+                        // SQL refuse la suppression si un cheval référence cet entraîneur.
+                        // La grille est actualisée uniquement si le dépôt a terminé la suppression.
                         depot.Supprimer(idEntraineur);
                         ChargerEntraineurs();
                         MessageBox.Show("Entraîneur supprimé avec succès", "Succès", MessageBoxButtons.OK, MessageBoxIcon.Information);

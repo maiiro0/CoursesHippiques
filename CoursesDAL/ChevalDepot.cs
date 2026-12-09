@@ -7,8 +7,7 @@ using CoursesBO;
 namespace CoursesDAL
 {
     /// Accès aux données des chevaux.
-    /// Pour l'instant seules les lectures en liste sont implémentées
-    /// (Lister et ListerParEntraineur) ; le reste viendra dans un prochain sprint.
+    /// La fiche entraîneur utilise ListerParEntraineur pour afficher ses chevaux.
     public class ChevalDepot : IChevalDepot
     {
         private readonly ConnexionSql db;
@@ -43,6 +42,7 @@ namespace CoursesDAL
 
         public List<LigneCheval> ListerParEntraineur(int idEntraineur)
         {
+            // On reprend les colonnes de la liste générale en limitant les lignes à l'entraîneur de la fiche.
             return Executer(RequeteBase + " WHERE c.id_entraineur = @id ORDER BY c.nom_cheval", idEntraineur);
         }
 
@@ -85,7 +85,7 @@ namespace CoursesDAL
             return chevaux;
         }
 
-        // ----- Pas encore nécessaires (sprints suivants) -----
+        // Ces quatre opérations du module chevaux restent à implémenter. La fiche entraîneur utilise la lecture en liste.
         public Cheval Lire(int id) { throw new NotImplementedException(); }
         public int Ajouter(Cheval cheval) { throw new NotImplementedException(); }
         public void Modifier(Cheval cheval) { throw new NotImplementedException(); }

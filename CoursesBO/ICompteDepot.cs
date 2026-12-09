@@ -9,6 +9,7 @@ namespace CoursesBO
     // L'authentification utilise cette interface pour chercher un compte par pseudo.
     public interface ICompteDepot
     {
+        // Renvoie le compte correspondant, ou null si le pseudo est inconnu.
         Compte LireParPseudo(string pseudo);
     }
 }

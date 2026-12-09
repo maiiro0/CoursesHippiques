@@ -50,6 +50,7 @@
     <Compile Include="Ages.cs" />
     <Compile Include="Cheval.cs" />
     <Compile Include="Choix.cs" />
+    <!-- Compte et ICompteDepot sont partagés par le service de connexion et le dépôt SQL. -->
     <Compile Include="Compte.cs" />
     <Compile Include="Entraineur.cs" />
     <Compile Include="IChevalDepot.cs" />

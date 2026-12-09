@@ -30,7 +30,8 @@ namespace CoursesDAL
             // Liste qui contiendra tous les entraîneurs
             List<LigneEntraineur> entraineurs = new List<LigneEntraineur>();
 
-            // La requête SQL avec LEFT JOIN
+            // Le nom et le prénom viennent d'individu, la localisation vient d'entraineur.
+            // Le LEFT JOIN conserve aussi les entraîneurs qui n'ont aucun cheval.
             string requete = @"
                 SELECT e.id_entraineur AS Id,
                        i.nom_individu AS Nom,
@@ -66,7 +67,7 @@ namespace CoursesDAL
                                 Nom = reader["Nom"].ToString(),
                                 Prenom = reader["Prenom"].ToString(),
                                 Localisation = reader["Localisation"].ToString(),
-                                // COUNT(*) retourne 0 si LEFT JOIN trouve rien
+                                // COUNT(c.id_cheval) ignore les identifiants NULL et donne donc 0 pour un entraîneur sans cheval.
                                 NbChevaux = (int)reader["NbChevaux"]
                             };
 

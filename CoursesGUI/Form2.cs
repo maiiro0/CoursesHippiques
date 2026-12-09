@@ -25,6 +25,8 @@ namespace CoursesGUI
             rdoM.Checked = true;
             naissanceInitiale = DateTime.MinValue;
 
+            // En modification, la liste nous transmet la fiche existante pour préremplir les champs.
+            // En création, il n'y a pas encore d'identifiant pour charger les chevaux.
             if (entraineur != null)
             {
                 txtPrenom.Text = entraineur.Prenom;
@@ -59,6 +61,7 @@ namespace CoursesGUI
 
         private void btnValider_Click(object sender, EventArgs e)
         {
+            // Chaque contrôle peut rendre la main à l'utilisateur avant toute écriture en base.
             if (string.IsNullOrWhiteSpace(txtPrenom.Text) || string.IsNullOrWhiteSpace(txtNom.Text))
             {
                 MessageBox.Show("Prénom et Nom sont obligatoires", "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -100,6 +103,7 @@ namespace CoursesGUI
                 entraineur.Civilite = rdoM.Checked ? "H" : "F";
 
                 EntraineurDepot depot = new EntraineurDepot();
+                // Un identifiant positif vient de la base. Une nouvelle fiche a encore l'identifiant 0.
                 if (entraineur.Id > 0)
                 {
                     depot.Modifier(entraineur);
@@ -109,6 +113,7 @@ namespace CoursesGUI
                     depot.Ajouter(entraineur);
                 }
 
+                // La liste attend ce résultat pour recharger ses lignes après l'enregistrement.
                 this.DialogResult = DialogResult.OK;
                 this.Close();
             }
@@ -120,6 +125,8 @@ namespace CoursesGUI
 
         private void btnAnnuler_Click(object sender, EventArgs e)
         {
+            // Les valeurs saisies restent dans les contrôles jusqu'au clic sur Valider.
+            // Annuler ferme donc la fiche sans appeler Ajouter ou Modifier.
             this.DialogResult = DialogResult.Cancel;
             this.Close();
         }

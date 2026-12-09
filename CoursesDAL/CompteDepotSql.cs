@@ -19,11 +19,11 @@ namespace CoursesDAL
                    FROM dbo.utilisateur
                    WHERE pseudo_utilisateur = @pseudo";
 
-            // on ouvre la connexion à la BDD
+            // Les using ferment le lecteur et la connexion, même si on quitte la méthode par return.
             using (var connexionOuverte = connexion.Ouvrir())
-            // on prépare la commande avec en paramètre la requête + la connexion à la BDD
             using (var commande = new SqlCommand(sql, connexionOuverte))
             {
+                // Le pseudo est transmis comme valeur du paramètre @pseudo, séparément du texte SQL.
                 commande.Parameters.AddWithValue("@pseudo", pseudo);
 
                 using (var lecteur = commande.ExecuteReader())
@@ -33,6 +33,7 @@ namespace CoursesDAL
                         return null;
                     }
 
+                    // La requête lit les données du compte. Le service décide ensuite si la session peut s'ouvrir.
                     var compte = new Compte();
                     compte.Id = (int)lecteur["id_utilisateur"];
                     compte.MotDePasse = (string)lecteur["mdp_utilisateur"];

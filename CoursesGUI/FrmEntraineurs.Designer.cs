@@ -1,5 +1,6 @@
 namespace CoursesGUI
 {
+    // Cette partie de FrmEntraineurs décrit la grille et relie ses boutons aux méthodes de FrmEntraineurs.cs.
     partial class FrmEntraineurs
     {
         /// Variable nécessaire au concepteur.
@@ -54,7 +55,8 @@ namespace CoursesGUI
             this.dgvEntraineurs.Size = new System.Drawing.Size(520, 345);
             this.dgvEntraineurs.TabIndex = 3;
 
-            // colId
+            // L'identifiant reste dans la ligne même si sa colonne est masquée.
+            // Les actions Modifier et Supprimer peuvent ainsi distinguer deux homonymes.
             this.colId.DataPropertyName = "Id";
             this.colId.HeaderText = "Id";
             this.colId.Name = "colId";

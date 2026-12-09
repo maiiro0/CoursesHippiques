@@ -47,7 +47,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <!-- Le projet compile le menu, la connexion et les deux fenêtres des entraîneurs, chacune avec son Designer. -->
+    <!-- Form1 est le menu, FrmConnexion contrôle son accès, FrmEntraineurs affiche la liste et Form2 la fiche.
+         DependentUpon associe chaque Designer à son formulaire dans Visual Studio. -->
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -97,6 +98,7 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <!-- Program utilise le service de connexion (BLL). Les formulaires entraîneurs utilisent les objets BO et les dépôts DAL. -->
     <ProjectReference Include="..\CoursesBLL\CoursesBLL.csproj">
       <Project>{52960964-374f-40e2-bfb3-ee141b2ce13b}</Project>
       <Name>CoursesBLL</Name>

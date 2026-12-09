@@ -12,6 +12,7 @@ namespace CoursesGUI
         public FrmConnexion(AuthentificationService service)
         {
             InitializeComponent();
+            // Program fournit le service qui travaille avec la session de ce lancement.
             this.service = service;
             btnConnexion.Click += VerifierSaisie;
         }
@@ -25,10 +26,13 @@ namespace CoursesGUI
                     txtPseudo.Text, txtMotDePasse.Text);
                 if (accepte)
                 {
+                    // OK ferme la fenêtre de connexion et autorise Program à afficher le menu.
                     DialogResult = DialogResult.OK;
                 }
                 else
                 {
+                    // Un pseudo inconnu et un mot de passe erroné donnent le même message.
+                    // La fenêtre reste ouverte pour permettre un autre essai.
                     lblErreur.Text = "Identifiant ou mot de passe incorrect.";
                 }
             }
@@ -38,6 +42,7 @@ namespace CoursesGUI
             }
             finally
             {
+                // Même en cas d'erreur SQL, on efface la saisie du mot de passe.
                 txtMotDePasse.Clear();
             }
         }

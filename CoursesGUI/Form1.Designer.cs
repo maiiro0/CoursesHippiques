@@ -1,6 +1,7 @@
 ﻿namespace CoursesGUI
 {
-    // Form1 contient les boutons du menu. La grille est définie dans le Designer de FrmEntraineurs.
+    // Les deux branches utilisaient le nom Form1 pour deux fenêtres différentes.
+    // Form1 reste le menu. La grille et ses boutons sont regroupés dans FrmEntraineurs.
     partial class Form1
     {
         /// <summary>
