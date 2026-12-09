@@ -47,8 +47,15 @@
     <Reference Include="System.Xml"/>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Class1.cs" />
+    <Compile Include="CompteDepotSql.cs" />
+    <Compile Include="ConnexionSql.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CoursesBO\CoursesBO.csproj">
+      <Project>{bc31426b-b59f-4b88-8106-946df41c131f}</Project>
+      <Name>CoursesBO</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
  </Project>

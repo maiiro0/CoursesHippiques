@@ -1,8 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using System.Configuration;
 using System.Windows.Forms;
+using CoursesBLL;
+using CoursesDAL;
 
 namespace CoursesGUI
 {
@@ -16,7 +16,38 @@ namespace CoursesGUI
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Form1());
+
+            var config = ConfigurationManager.ConnectionStrings["Courses"];
+            if (config == null)
+            {
+                MessageBox.Show("Ajoute la connexion Courses dans App.config.");
+                return;
+            }
+
+            var connexion = new ConnexionSql(config.ConnectionString);
+            var depot = new CompteDepotSql(connexion);
+            var session = new SessionUtilisateur();
+            var service = new AuthentificationService(depot, session);
+
+            bool revenir = true;
+            while (revenir)
+            {
+                using (var formulaire = new FrmConnexion(service))
+                {
+                    if (formulaire.ShowDialog() != DialogResult.OK)
+                    {
+                        return;
+                    }
+                }
+
+                using (var menu = new Form1())
+                {
+                    menu.ShowDialog();
+                    revenir = menu.ReconnexionDemandee;
+                }
+
+                service.Deconnecter();
+            }
         }
     }
 }
