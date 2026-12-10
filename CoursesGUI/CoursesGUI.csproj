@@ -34,6 +34,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -46,14 +47,58 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <!-- Form1 est le menu, FrmConnexion contrôle son accès, FrmEntraineurs affiche la liste et Form2 la fiche.
+         DependentUpon associe chaque Designer à son formulaire dans Visual Studio. -->
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmAjoutChevaux.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmAjoutChevaux.Designer.cs">
+      <DependentUpon>FrmAjoutChevaux.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmChevaux.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmChevaux.Designer.cs">
+      <DependentUpon>FrmChevaux.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmConnexion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmConnexion.Designer.cs">
+      <DependentUpon>FrmConnexion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmEntraineurs.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmEntraineurs.Designer.cs">
+      <DependentUpon>FrmEntraineurs.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form2.Designer.cs">
+      <DependentUpon>Form2.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmAjoutChevaux.resx">
+      <DependentUpon>FrmAjoutChevaux.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmChevaux.resx">
+      <DependentUpon>FrmChevaux.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmEntraineurs.resx">
+      <DependentUpon>FrmEntraineurs.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -75,6 +120,21 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Program utilise le service de connexion (BLL). Les formulaires entraîneurs utilisent les objets BO et les dépôts DAL. -->
+    <ProjectReference Include="..\CoursesBLL\CoursesBLL.csproj">
+      <Project>{52960964-374f-40e2-bfb3-ee141b2ce13b}</Project>
+      <Name>CoursesBLL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CoursesBO\CoursesBO.csproj">
+      <Project>{bc31426b-b59f-4b88-8106-946df41c131f}</Project>
+      <Name>CoursesBO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CoursesDAL\CoursesDAL.csproj">
+      <Project>{9dcf9b0c-35f4-47ef-96a3-9c5db58defe2}</Project>
+      <Name>CoursesDAL</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -6,6 +6,9 @@ using System.Threading.Tasks;
 
 namespace CoursesBO
 {
+    /// Cette classe est utilisée par :
+    /// - EntraineurDepot (DAL) : pour lire/écrire dans la base de données
+    /// - Formulaires (GUI) : pour afficher et saisir les données
     public class Entraineur
     {
         public int Id { get; set; }

@@ -6,10 +6,13 @@ using System.Threading.Tasks;
 
 namespace CoursesBO
 {
-    // Nom pas au hasard -> I = Interface ; Entraineur = Liste des valeurs proposées par le formulaire ; Depot = code chargé de récupérer les données. 
     // Ici le dépot définit les opérations sur les chevaux
     public interface IEntraineurDepot
     {
+        /// Lister() : récupère TOUS les entraîneurs avec le nombre de chevaux
+        /// RETOUR : List<LigneEntraineur>
+        /// = liste d'objets légers contenant Id, Nom, Prenom, Localisation, NbChevaux
+        /// UTILISÉ POUR : afficher dans une DataGridView ou ComboBox
         List<LigneEntraineur> Lister();
         Entraineur Lire(int id);
         int Ajouter(Entraineur entraineur);

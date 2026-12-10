@@ -1,59 +1,38 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using CoursesBO;
+using System.Data;
 using System.Data.SqlClient;
 using System.Configuration;
+using CoursesBO;
 
-public class CoursesDAO
+namespace CoursesDAL
 {
-    private string connectionString;
-
-    public CoursesDAO()
+    public class CoursesDAO
     {
-        connectionString = ConfigurationManager.ConnectionStrings["CoursesHippiques"].ConnectionString;
-    }
+        private ConnexionSql db;
 
-    public void VerifierParcoursCourses()
-    {
-        string chaineConnexion = ConfigurationManager.ConnectionStrings["CoursesHippiques"].ConnectionString;
-        ConnexionBD.GetConnexionBD().SetchaineConnexion(chaineConnexion);
-    }
-
-    public void VerifierCompteurs()
-    {
-        ConnexionBD connexion = ConnexionBD.GetConnexionBD();
-        SqlConnection sqlConn = connexion.GetSqlConnexion();
-
-        string[] requetes = new string[]
+        public CoursesDAO()
         {
-            "SELECT COUNT(*) AS Chevaux FROM dbo.cheval",
-            "SELECT COUNT(*) AS Entraineurs FROM dbo.entraineur",
-            "SELECT COUNT(*) AS Engagements FROM dbo.engager",
-            "SELECT COUNT(*) AS Comptes FROM dbo.utilisateur"
-        };
+            var cfg = ConfigurationManager.ConnectionStrings["Courses"];
+            if (cfg == null)
+                throw new Exception("Connexion 'Courses' non trouvée dans App.config");
+            
+            db = new ConnexionSql(cfg.ConnectionString);
+        }
 
+        public void VerifierCompteurs()
+        {
             try
             {
-                SqlCommand commande = new SqlCommand(requete, sqlConn);
-                sqlConn.Open();
-                SqlDataReader lecteur = commande.ExecuteReader();
-
-                if (lecteur.Read())
+                using (SqlConnection cn = db.Ouvrir())
+                using (SqlCommand cmd = cn.CreateCommand())
                 {
-                    string nomCheval = lecteur["nom_cheval"].ToString();
-                    string entraineur = lecteur["Entraineur"].ToString();
-                    string proprietaire = lecteur["Proprietaire"].ToString();
-
-                    Console.WriteLine("Cheval: " + nomCheval);
-                    Console.WriteLine("Entraîneur: " + entraineur);
-                    Console.WriteLine("Propriétaire: " + proprietaire);
+                    cmd.CommandText = "SELECT COUNT(*) AS Total FROM dbo.cheval";
+                    int nbChevaux = (int)cmd.ExecuteScalar();
+                    Console.WriteLine("Chevaux: " + nbChevaux);
                 }
-
-                lecteur.Close();
             }
-            catch (Exception ex)
+            catch (SqlException ex)
             {
                 Console.WriteLine("Erreur: " + ex.Message);
             }
