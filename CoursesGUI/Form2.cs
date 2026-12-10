@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
+using CoursesBLL;
 using CoursesDAL;
 using CoursesBO;
 
@@ -50,8 +51,8 @@ namespace CoursesGUI
         {
             try
             {
-                ChevalDepot depot = new ChevalDepot();
-                dgvChevaux.DataSource = depot.ListerParEntraineur(idEntraineur);
+                // La GUI ne parle qu'à la BLL : GestionChevaux a reçu ses dépôts au démarrage (Program.cs).
+                dgvChevaux.DataSource = GestionChevaux.GetChevauxParEntraineur(idEntraineur);
             }
             catch (Exception ex)
             {

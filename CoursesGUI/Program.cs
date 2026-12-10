@@ -17,24 +17,26 @@ namespace CoursesGUI
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            var cfg = ConfigurationManager.ConnectionStrings["Courses"];
-            var db = new ConnexionSql(cfg.ConnectionString);
-            GestionChevaux.Initialiser(new ChevalDepot(db), new ReferentielDepotSql(db));
-
             // « Courses » est le nom de l'entrée dans App.config. Elle indique où trouver la base.
+            // On la vérifie AVANT tout usage, sinon une configuration absente ferait planter le lancement.
             var config = ConfigurationManager.ConnectionStrings["Courses"];
-            if (config == null)
+            if (config == null || string.IsNullOrWhiteSpace(config.ConnectionString))
             {
                 MessageBox.Show("Ajoute la connexion Courses dans App.config.");
                 return;
             }
 
+            // Une seule connexion partagée par les dépôts (comptes, chevaux, référentiels).
+            var connexion = new ConnexionSql(config.ConnectionString);
+
             // CompteDepotSql lit le compte en base. Le service vérifie le mot de passe
             // et conserve l'identifiant de l'utilisateur dans la session si la connexion réussit.
-            var connexion = new ConnexionSql(config.ConnectionString);
             var depot = new CompteDepotSql(connexion);
             var session = new SessionUtilisateur();
             var service = new AuthentificationService(depot, session);
+
+            // La BLL reçoit ses dépôts dès le démarrage, avant l'ouverture des listes.
+            GestionChevaux.Initialiser(new ChevalDepot(connexion), new ReferentielDepotSql(connexion));
 
             // Chaque passage dans la boucle commence sur l'écran de connexion.
             bool revenir = true;
