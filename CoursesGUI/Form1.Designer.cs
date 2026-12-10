@@ -32,31 +32,51 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
             this.btnEntraineurs = new System.Windows.Forms.Button();
             this.btnDeconnexion = new System.Windows.Forms.Button();
+            this.btnChevaux = new System.Windows.Forms.Button();
             this.SuspendLayout();
-
+            // 
+            // btnEntraineurs
+            // 
             this.btnEntraineurs.Location = new System.Drawing.Point(20, 20);
             this.btnEntraineurs.Name = "btnEntraineurs";
             this.btnEntraineurs.Size = new System.Drawing.Size(120, 30);
             this.btnEntraineurs.TabIndex = 0;
             this.btnEntraineurs.Text = "Entraîneurs";
-
-            this.btnDeconnexion.Location = new System.Drawing.Point(155, 20);
+            // 
+            // btnDeconnexion
+            // 
+            this.btnDeconnexion.Location = new System.Drawing.Point(272, 20);
             this.btnDeconnexion.Name = "btnDeconnexion";
             this.btnDeconnexion.Size = new System.Drawing.Size(120, 30);
             this.btnDeconnexion.TabIndex = 1;
             this.btnDeconnexion.Text = "Déconnexion";
-
+            // 
+            // btnChevaux
+            // 
+            this.btnChevaux.Location = new System.Drawing.Point(146, 20);
+            this.btnChevaux.Name = "btnChevaux";
+            this.btnChevaux.Size = new System.Drawing.Size(120, 30);
+            this.btnChevaux.TabIndex = 2;
+            this.btnChevaux.Text = "Chevaux";
+            // 
+            // Form1
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(295, 70);
+            this.ClientSize = new System.Drawing.Size(416, 70);
+            this.Controls.Add(this.btnChevaux);
             this.Controls.Add(this.btnEntraineurs);
             this.Controls.Add(this.btnDeconnexion);
+            this.Name = "Form1";
             this.Text = "Menu principal";
             this.ResumeLayout(false);
+
         }
 
         #endregion
+
+        private System.Windows.Forms.Button btnChevaux;
     }
 }

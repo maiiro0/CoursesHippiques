@@ -55,6 +55,18 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmAjoutChevaux.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmAjoutChevaux.Designer.cs">
+      <DependentUpon>FrmAjoutChevaux.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmChevaux.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmChevaux.Designer.cs">
+      <DependentUpon>FrmChevaux.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmConnexion.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -75,6 +87,18 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmAjoutChevaux.resx">
+      <DependentUpon>FrmAjoutChevaux.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmChevaux.resx">
+      <DependentUpon>FrmChevaux.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmEntraineurs.resx">
+      <DependentUpon>FrmEntraineurs.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>

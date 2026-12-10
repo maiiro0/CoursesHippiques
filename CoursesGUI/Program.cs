@@ -17,6 +17,10 @@ namespace CoursesGUI
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
+            var cfg = ConfigurationManager.ConnectionStrings["Courses"];
+            var db = new ConnexionSql(cfg.ConnectionString);
+            GestionChevaux.Initialiser(new ChevalDepot(db), new ReferentielDepotSql(db));
+
             // « Courses » est le nom de l'entrée dans App.config. Elle indique où trouver la base.
             var config = ConfigurationManager.ConnectionStrings["Courses"];
             if (config == null)
