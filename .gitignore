@@ -6,5 +6,9 @@ docs/.DS_Store
 bin/
 obj/
 /.vs/CoursesHippiques/FileContentIndex
+<<<<<<< Updated upstream
 =======
 >>>>>>> 7411cd5be6f1a08782cd598db39dc7af9883ac33
+=======
+/.vs/CoursesHippiques/FileContentIndex
+>>>>>>> Stashed changes
