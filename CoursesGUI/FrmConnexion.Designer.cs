@@ -1,3 +1,4 @@
+// Place les champs de connexion, le bouton et le message d’erreur.
 using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;

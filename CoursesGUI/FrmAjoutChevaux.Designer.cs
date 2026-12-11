@@ -1,4 +1,5 @@
-﻿namespace CoursesGUI
+﻿// Dispose les champs du cheval et les quatre listes déroulantes.
+namespace CoursesGUI
 {
     partial class FrmAjoutChevaux
     {
@@ -38,6 +39,8 @@
             this.cboEntraineur = new System.Windows.Forms.ComboBox();
             this.btnValider = new System.Windows.Forms.Button();
             this.btnAnnuler = new System.Windows.Forms.Button();
+            this.lblAge = new System.Windows.Forms.Label();
+            this.lblAgeValeur = new System.Windows.Forms.Label();
             this.SuspendLayout();
 
             // btnValider
@@ -211,12 +214,28 @@
             this.cboEntraineur.Size = new System.Drawing.Size(180, 21);
             this.cboEntraineur.TabIndex = 9;
 
+            // lblAge
+            this.lblAge.AutoSize = true;
+            this.lblAge.Location = new System.Drawing.Point(340, 218);
+            this.lblAge.Name = "lblAge";
+            this.lblAge.Size = new System.Drawing.Size(32, 13);
+            this.lblAge.TabIndex = 29;
+            this.lblAge.Text = "Âge :";
+
+            // lblAgeValeur (calculé, non modifiable)
+            this.lblAgeValeur.AutoSize = true;
+            this.lblAgeValeur.Location = new System.Drawing.Point(420, 218);
+            this.lblAgeValeur.Name = "lblAgeValeur";
+            this.lblAgeValeur.TabIndex = 30;
+
             // FrmAjoutChevaux
             this.AcceptButton = this.btnValider;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.btnAnnuler;
             this.ClientSize = new System.Drawing.Size(620, 260);
+            this.Controls.Add(this.lblAgeValeur);
+            this.Controls.Add(this.lblAge);
             this.Controls.Add(this.cboEntraineur);
             this.Controls.Add(this.lblEntraineur);
             this.Controls.Add(this.cboProprietaire);
@@ -244,6 +263,7 @@
             this.Name = "FrmAjoutChevaux";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Détails cheval";
+            this.dtpNaissance.ValueChanged += new System.EventHandler(this.dtpNaissance_ValueChanged);
             this.Load += new System.EventHandler(this.FrmAjoutChevaux_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -272,5 +292,7 @@
         private System.Windows.Forms.ComboBox cboEntraineur;
         private System.Windows.Forms.Button btnValider;
         private System.Windows.Forms.Button btnAnnuler;
+        private System.Windows.Forms.Label lblAge;
+        private System.Windows.Forms.Label lblAgeValeur;
     }
 }

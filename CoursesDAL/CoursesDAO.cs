@@ -1,3 +1,4 @@
+// Compte les chevaux pour un test en console, hors du menu.
 using System;
 using System.Collections.Generic;
 using System.Data;

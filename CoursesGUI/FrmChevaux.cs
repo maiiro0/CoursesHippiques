@@ -1,4 +1,5 @@
-﻿using CoursesBLL;
+﻿// Affiche la liste des chevaux et gère les actions sur la sélection.
+using CoursesBLL;
 using CoursesBO;
 using CoursesDAL;
 using System;

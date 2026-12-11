@@ -1,3 +1,4 @@
+// Définit les colonnes de la liste, dont le nombre de chevaux.
 namespace CoursesGUI
 {
     // Cette partie de FrmEntraineurs décrit la grille et relie ses boutons aux méthodes de FrmEntraineurs.cs.

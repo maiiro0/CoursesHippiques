@@ -1,3 +1,4 @@
+// Vérifie et enregistre la fiche de l’entraîneur et affiche ses chevaux.
 using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
@@ -53,6 +54,40 @@ namespace CoursesGUI
             {
                 // La GUI ne parle qu'à la BLL : GestionChevaux a reçu ses dépôts au démarrage (Program.cs).
                 dgvChevaux.DataSource = GestionChevaux.GetChevauxParEntraineur(idEntraineur);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Erreur: " + ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void dgvChevaux_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            // Un double-clic sur l'en-tête (index -1) n'ouvre rien.
+            if (e.RowIndex < 0) return;
+
+            LigneCheval ligne = dgvChevaux.Rows[e.RowIndex].DataBoundItem as LigneCheval;
+            if (ligne == null) return;
+
+            try
+            {
+                // On relit la fiche complète du cheval avant de l'ouvrir.
+                Cheval cheval = GestionChevaux.GetCheval(ligne.Id);
+                if (cheval == null)
+                {
+                    MessageBox.Show("Ce cheval n'existe plus. La liste va être actualisée.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    ChargerChevaux(entraineur.Id);
+                    return;
+                }
+
+                using (var details = new FrmAjoutChevaux(cheval))
+                {
+                    // Après modification, la liste est relue (le cheval a pu changer d'entraîneur).
+                    if (details.ShowDialog(this) == DialogResult.OK)
+                    {
+                        ChargerChevaux(entraineur.Id);
+                    }
+                }
             }
             catch (Exception ex)
             {

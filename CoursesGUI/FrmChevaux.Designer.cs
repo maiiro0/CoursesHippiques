@@ -1,4 +1,5 @@
-﻿namespace CoursesGUI
+﻿// Crée la grille et les boutons Ajouter, Modifier et Supprimer.
+namespace CoursesGUI
 {
     partial class FrmChevaux
     {

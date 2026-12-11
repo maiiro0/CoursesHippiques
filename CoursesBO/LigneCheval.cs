@@ -1,3 +1,4 @@
+// Fournit les données d’une ligne du tableau, dont l’âge du cheval.
 using System;
 using System.Collections.Generic;
 using System.Linq;

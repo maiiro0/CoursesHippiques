@@ -1,3 +1,4 @@
+// Rassemble l’identité, la date de naissance et la localisation.
 using System;
 using System.Collections.Generic;
 using System.Linq;

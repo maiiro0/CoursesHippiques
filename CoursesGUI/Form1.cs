@@ -1,4 +1,5 @@
-﻿using System;
+﻿// Ouvre les deux listes du menu et permet de se déconnecter.
+using System;
 using System.Windows.Forms;
 
 namespace CoursesGUI

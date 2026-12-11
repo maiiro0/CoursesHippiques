@@ -1,4 +1,5 @@
-﻿using System;
+﻿// Décrit le cheval, ses parents et ses liens avec les autres tables.
+using System;
 
 namespace CoursesBO
 {

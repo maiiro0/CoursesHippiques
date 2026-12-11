@@ -1,4 +1,5 @@
-﻿using System;
+﻿// Charge les choix de couleur, spécialité, propriétaire et entraîneur.
+using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;

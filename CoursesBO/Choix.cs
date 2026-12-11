@@ -1,3 +1,4 @@
+// Associe un libellé de liste déroulante à un identifiant en base.
 using System;
 using System.Collections.Generic;
 using System.Linq;

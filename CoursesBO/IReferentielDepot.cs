@@ -1,3 +1,4 @@
+// Précise quelles listes de choix le dépôt doit fournir.
 using System;
 using System.Collections.Generic;
 using System.Linq;

@@ -1,3 +1,4 @@
+// Liste les entraîneurs et demande confirmation avant de supprimer un rôle.
 using System;
 using System.Collections.Generic;
 using System.Windows.Forms;

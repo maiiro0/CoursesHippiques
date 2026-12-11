@@ -1,4 +1,5 @@
-﻿using System;
+﻿// Conserve l’identifiant du compte pendant la session.
+using System;
 
 namespace CoursesBLL
 {
