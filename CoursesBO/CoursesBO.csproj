@@ -54,6 +54,7 @@
     <Compile Include="LigneCheval.cs" />
     <Compile Include="LigneEntraineur.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Proprietaire.cs" />
     <Compile Include="RegleMetierException.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
