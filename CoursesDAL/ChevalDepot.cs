@@ -82,16 +82,28 @@ namespace CoursesDAL
             return chevaux;
         }
 
-        // Relit un cheval avec ses quatre identifiants ; null s'il n'existe plus
+        // Récupère un cheval avec son propriétaire et son entraîneur.
+        // Retourne null si le cheval n'existe pas.
         public Cheval Lire(int id)
         {
             using (SqlConnection cn = db.Ouvrir())
             using (SqlCommand cmd = cn.CreateCommand())
             {
-                cmd.CommandText = @"SELECT id_cheval, nom_cheval, date_naissance_cheval, sexe_cheval,
-                                           nom_pere_cheval, nom_mere_cheval, id_couleur, id_specialite,
-                                           id_proprietaire, id_entraineur
-                                    FROM dbo.cheval WHERE id_cheval = @id";
+                cmd.CommandText = @"SELECT c.id_cheval, c.nom_cheval, c.date_naissance_cheval,
+                                c.sexe_cheval, c.nom_pere_cheval, c.nom_mere_cheval,
+                                c.id_couleur, c.id_specialite, c.id_proprietaire, c.id_entraineur,
+                                ip.nom_individu AS NomProprietaire, ip.prenom_individu AS PrenomProprietaire,
+                                ip.date_naissance_individu AS NaissanceProprietaire,
+                                ip.civilite_individu AS CiviliteProprietaire,
+                                ie.nom_individu AS NomEntraineur, ie.prenom_individu AS PrenomEntraineur,
+                                ie.date_naissance_individu AS NaissanceEntraineur,
+                                ie.civilite_individu AS CiviliteEntraineur, e.localisation_entraineur
+                                FROM dbo.cheval c
+                                JOIN dbo.proprietaire p ON p.id_proprietaire = c.id_proprietaire
+                                JOIN dbo.individu ip ON ip.id_individu = p.id_proprietaire
+                                JOIN dbo.entraineur e ON e.id_entraineur = c.id_entraineur
+                                JOIN dbo.individu ie ON ie.id_individu = e.id_entraineur
+                                WHERE c.id_cheval = @id";
                 cmd.Parameters.AddWithValue("@id", id);
 
                 using (SqlDataReader monReader = cmd.ExecuteReader())
@@ -110,12 +122,30 @@ namespace CoursesDAL
                     unCheval.Mere = monReader["nom_mere_cheval"].ToString();
                     unCheval.IdCouleur = (int)monReader["id_couleur"];
                     unCheval.IdSpecialite = (int)monReader["id_specialite"];
-                    unCheval.IdProprietaire = (int)monReader["id_proprietaire"];
-                    unCheval.IdEntraineur = (int)monReader["id_entraineur"];
+
+                    // Les alias SQL distinguent les deux personnes lues dans la table individu.
+                    unCheval.Proprietaire = new Proprietaire
+                    {
+                        Id = (int)monReader["id_proprietaire"],
+                        Nom = monReader["NomProprietaire"].ToString(),
+                        Prenom = monReader["PrenomProprietaire"].ToString(),
+                        Naissance = (DateTime)monReader["NaissanceProprietaire"],
+                        Civilite = monReader["CiviliteProprietaire"].ToString().TrimEnd()
+                    };
+
+                    unCheval.Entraineur = new Entraineur
+                    {
+                        Id = (int)monReader["id_entraineur"],
+                        Nom = monReader["NomEntraineur"].ToString(),
+                        Prenom = monReader["PrenomEntraineur"].ToString(),
+                        Naissance = (DateTime)monReader["NaissanceEntraineur"],
+                        Civilite = monReader["CiviliteEntraineur"].ToString().TrimEnd(),
+                        Localisation = monReader["localisation_entraineur"].ToString()
+                    };
+
                     return unCheval;
                 }
             }
-
         }
 
         private static RegleMetierException ReferenceRefusee(SqlException ex)
@@ -144,8 +174,9 @@ namespace CoursesDAL
                     cmd.Parameters.AddWithValue("@mere", unCheval.Mere.Trim());
                     cmd.Parameters.AddWithValue("@couleur", unCheval.IdCouleur);
                     cmd.Parameters.AddWithValue("@spec", unCheval.IdSpecialite);
-                    cmd.Parameters.AddWithValue("@proprio", unCheval.IdProprietaire);
-                    cmd.Parameters.AddWithValue("@ent", unCheval.IdEntraineur);
+                    // La table cheval enregistre les identifiants des deux personnes associées.
+                    cmd.Parameters.AddWithValue("@proprio", unCheval.Proprietaire.Id);
+                    cmd.Parameters.AddWithValue("@ent", unCheval.Entraineur.Id);
                     return (int)cmd.ExecuteScalar();
                 }
             }
@@ -176,8 +207,8 @@ namespace CoursesDAL
                     cmd.Parameters.AddWithValue("@mere", unCheval.Mere.Trim());
                     cmd.Parameters.AddWithValue("@couleur", unCheval.IdCouleur);
                     cmd.Parameters.AddWithValue("@spec", unCheval.IdSpecialite);
-                    cmd.Parameters.AddWithValue("@proprio", unCheval.IdProprietaire);
-                    cmd.Parameters.AddWithValue("@ent", unCheval.IdEntraineur);
+                    cmd.Parameters.AddWithValue("@proprio", unCheval.Proprietaire.Id);
+                    cmd.Parameters.AddWithValue("@ent", unCheval.Entraineur.Id);
                     cmd.Parameters.AddWithValue("@id", unCheval.Id);
                     if (cmd.ExecuteNonQuery() == 0)                 // on attend exactement une ligne
                         throw new RegleMetierException("Ce cheval n'existe plus. La liste va être actualisée.");

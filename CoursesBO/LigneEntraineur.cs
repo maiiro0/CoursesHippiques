@@ -9,10 +9,40 @@ namespace CoursesBO
 {
     public class LigneEntraineur
     {
-        public int Id { get; set; }
-        public string Nom { get; set; }
-        public string Prenom { get; set; }
-        public string Localisation { get; set; }
-        public int NbChevaux { get; set; }        
+        private int id;
+        private string nom;
+        private string prenom;
+        private string localisation;
+        private int nbChevaux;
+
+        public int Id
+        {
+            get { return id; }
+            set { id = value; }
+        }
+
+        public string Nom
+        {
+            get { return nom; }
+            set { nom = value; }
+        }
+
+        public string Prenom
+        {
+            get { return prenom; }
+            set { prenom = value; }
+        }
+
+        public string Localisation
+        {
+            get { return localisation; }
+            set { localisation = value; }
+        }
+
+        public int NbChevaux
+        {
+            get { return nbChevaux; }
+            set { nbChevaux = value; }
+        }
     }
 }

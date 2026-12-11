@@ -6,7 +6,13 @@ namespace CoursesBLL
     public class SessionUtilisateur
     {
         // int? permet de représenter les deux états : l'identifiant du compte connecté, ou null.
-        public int? IdUtilisateur { get; private set; }
+        private int? idUtilisateur;
+
+        public int? IdUtilisateur
+        {
+            get { return idUtilisateur; }
+            set { idUtilisateur = value; }
+        }
 
         internal void Ouvrir(int id)
         {

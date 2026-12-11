@@ -82,47 +82,40 @@ namespace CoursesBLL
         }
 
 
-        // Méthode qui renvoi l’objet Cheval en l'ajoutant à la
-        // BD avec la méthode Ajouter de la DAL
+        // La création et la modification appliquent les mêmes règles avant tout enregistrement.
+        private static void VerifierCheval(Cheval c)
+        {
+            string nom = (c.Nom ?? "").Trim();
+            string pere = (c.Pere ?? "").Trim();
+            string mere = (c.Mere ?? "").Trim();
+
+            if (nom.Length == 0 || nom.Length > 50)
+                throw new RegleMetierException("Le nom est obligatoire (50 caractères maximum).", "Nom");
+            if (c.Naissance.Date > DateTime.Today)
+                throw new RegleMetierException("La naissance ne peut pas être dans le futur.", "Naissance");
+            if (pere.Length == 0 || pere.Length > 50)
+                throw new RegleMetierException("Le nom du père est obligatoire (50 caractères maximum).", "Pere");
+            if (mere.Length == 0 || mere.Length > 50)
+                throw new RegleMetierException("Le nom de la mère est obligatoire (50 caractères maximum).", "Mere");
+            if (c.IdCouleur <= 0) throw new RegleMetierException("Choisissez une couleur.", "Couleur");
+            if (c.IdSpecialite <= 0) throw new RegleMetierException("Choisissez une spécialité.", "Specialite");
+
+            // Une liste sans sélection donne un Id égal à zéro. On vérifie aussi que l'objet existe.
+            if (c.Proprietaire == null || c.Proprietaire.Id <= 0)
+                throw new RegleMetierException("Choisissez un propriétaire.", "Proprietaire");
+            if (c.Entraineur == null || c.Entraineur.Id <= 0)
+                throw new RegleMetierException("Choisissez un entraîneur.", "Entraineur");
+        }
+
         public static int CreerCheval(Cheval c)
         {
-            string nom = (c.Nom ?? "").Trim();
-            string pere = (c.Pere ?? "").Trim();
-            string mere = (c.Mere ?? "").Trim();
-
-            if (nom.Length == 0 || nom.Length > 50)
-                throw new RegleMetierException("Le nom est obligatoire (50 caractères maximum).", "Nom");
-            if (c.Naissance.Date > DateTime.Today)
-                throw new RegleMetierException("La naissance ne peut pas être dans le futur.", "Naissance");
-            if (pere.Length == 0 || pere.Length > 50)
-                throw new RegleMetierException("Le nom du père est obligatoire (50 caractères maximum).", "Pere");
-            if (mere.Length == 0 || mere.Length > 50)
-                throw new RegleMetierException("Le nom de la mère est obligatoire (50 caractères maximum).", "Mere");
-            if (c.IdCouleur <= 0) throw new RegleMetierException("Choisissez une couleur.", "Couleur");
-            if (c.IdSpecialite <= 0) throw new RegleMetierException("Choisissez une spécialité.", "Specialite");
-            if (c.IdProprietaire <= 0) throw new RegleMetierException("Choisissez un propriétaire.", "Proprietaire");
-            if (c.IdEntraineur <= 0) throw new RegleMetierException("Choisissez un entraîneur.", "Entraineur");
+            VerifierCheval(c);
             return Chevaux().Ajouter(c);
         }
-        // Méthode qui modifie un cheval avec la méthode Modifier de la DAL
+
         public static void ModifierCheval(Cheval c)
         {
-            string nom = (c.Nom ?? "").Trim();
-            string pere = (c.Pere ?? "").Trim();
-            string mere = (c.Mere ?? "").Trim();
-
-            if (nom.Length == 0 || nom.Length > 50)
-                throw new RegleMetierException("Le nom est obligatoire (50 caractères maximum).", "Nom");
-            if (c.Naissance.Date > DateTime.Today)
-                throw new RegleMetierException("La naissance ne peut pas être dans le futur.", "Naissance");
-            if (pere.Length == 0 || pere.Length > 50)
-                throw new RegleMetierException("Le nom du père est obligatoire (50 caractères maximum).", "Pere");
-            if (mere.Length == 0 || mere.Length > 50)
-                throw new RegleMetierException("Le nom de la mère est obligatoire (50 caractères maximum).", "Mere");
-            if (c.IdCouleur <= 0) throw new RegleMetierException("Choisissez une couleur.", "Couleur");
-            if (c.IdSpecialite <= 0) throw new RegleMetierException("Choisissez une spécialité.", "Specialite");
-            if (c.IdProprietaire <= 0) throw new RegleMetierException("Choisissez un propriétaire.", "Proprietaire");
-            if (c.IdEntraineur <= 0) throw new RegleMetierException("Choisissez un entraîneur.", "Entraineur");
+            VerifierCheval(c);
             Chevaux().Modifier(c);
         }
         // Méthode qui supprime un Utilisateur avec la méthode DeleteUtilisateur de la DAL

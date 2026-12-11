@@ -5,7 +5,19 @@ namespace CoursesBO
     // puis ouvrir la session avec l'identifiant du compte.
     public sealed class Compte
     {
-        public int Id { get; set; }
-        public string MotDePasse { get; set; }
+        private int id;
+        private string motDePasse;
+
+        public int Id
+        {
+            get { return id; }
+            set { id = value; }
+        }
+
+        public string MotDePasse
+        {
+            get { return motDePasse; }
+            set { motDePasse = value; }
+        }
     }
 }

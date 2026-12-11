@@ -57,8 +57,9 @@ namespace CoursesGUI
 
                 cboCouleur.SelectedValue = cheval.IdCouleur;
                 cboSpecialite.SelectedValue = cheval.IdSpecialite;
-                cboProprietaire.SelectedValue = cheval.IdProprietaire;
-                cboEntraineur.SelectedValue = cheval.IdEntraineur;
+                // Les listes utilisent l'identifiant pour sélectionner chaque personne.
+                cboProprietaire.SelectedValue = cheval.Proprietaire?.Id;
+                cboEntraineur.SelectedValue = cheval.Entraineur?.Id;
             }
             else
             {
@@ -112,8 +113,9 @@ namespace CoursesGUI
                 c.EstMale = rdoMale.Checked;
                 c.IdCouleur = IdChoisi(cboCouleur);
                 c.IdSpecialite = IdChoisi(cboSpecialite);
-                c.IdProprietaire = IdChoisi(cboProprietaire);
-                c.IdEntraineur = IdChoisi(cboEntraineur);
+                // Les personnes existent déjà en base. Leur Id suffit pour enregistrer le lien.
+                c.Proprietaire = new Proprietaire { Id = IdChoisi(cboProprietaire) };
+                c.Entraineur = new Entraineur { Id = IdChoisi(cboEntraineur) };
 
                 // Les règles métier (champs obligatoires, longueurs...) sont vérifiées par la BLL.
                 // Un identifiant positif vient de la base. Une nouvelle fiche a l'identifiant 0.

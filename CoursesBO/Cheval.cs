@@ -5,17 +5,80 @@ namespace CoursesBO
 {
     public class Cheval
     {
-        private int Id { get; set; }
-        private string Nom { get; set; }
-        private DateTime Naissance { get; set; }
-        private bool EstMale { get; set; }
-        private string Pere { get; set; }
-        private string Mere { get; set; }
-        // Ces identifiants correspondent aux liens de la table cheval.
-        // La grille présente les libellés et les noms au moyen d'un objet LigneCheval.
-        private int IdCouleur { get; set; }
-        private int IdSpecialite { get; set; }
-        public Proprietaire IdProprietaire { get; set; }
-        public Entraineur IdEntraineur { get; set; }
+        // Les champs sont privés. Le dépôt et le formulaire passent par les propriétés publiques.
+        private int id;
+        private string nom;
+        private DateTime naissance;
+        private bool estMale;
+        private string pere;
+        private string mere;
+
+        // Couleur et spécialité restent des identifiants de la table cheval.
+        private int idCouleur;
+        private int idSpecialite;
+
+        // La fiche du cheval contient les deux personnes associées.
+        private Proprietaire proprietaire;
+        private Entraineur entraineur;
+
+        public int Id
+        {
+            get { return id; }
+            set { id = value; }
+        }
+
+        public string Nom
+        {
+            get { return nom; }
+            set { nom = value; }
+        }
+
+        public DateTime Naissance
+        {
+            get { return naissance; }
+            set { naissance = value; }
+        }
+
+        public bool EstMale
+        {
+            get { return estMale; }
+            set { estMale = value; }
+        }
+
+        public string Pere
+        {
+            get { return pere; }
+            set { pere = value; }
+        }
+
+        public string Mere
+        {
+            get { return mere; }
+            set { mere = value; }
+        }
+
+        public int IdCouleur
+        {
+            get { return idCouleur; }
+            set { idCouleur = value; }
+        }
+
+        public int IdSpecialite
+        {
+            get { return idSpecialite; }
+            set { idSpecialite = value; }
+        }
+
+        public Proprietaire Proprietaire
+        {
+            get { return proprietaire; }
+            set { proprietaire = value; }
+        }
+
+        public Entraineur Entraineur
+        {
+            get { return entraineur; }
+            set { entraineur = value; }
+        }
     }
 }
