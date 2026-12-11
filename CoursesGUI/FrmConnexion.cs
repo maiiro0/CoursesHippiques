@@ -1,3 +1,4 @@
+// Transmet le pseudo et le mot de passe et affiche les erreurs.
 using System;
 using System.Data.SqlClient;
 using System.Windows.Forms;

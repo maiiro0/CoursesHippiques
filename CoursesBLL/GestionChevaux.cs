@@ -1,4 +1,5 @@
-﻿using System;
+﻿// Contrôle les fiches des chevaux et appelle les dépôts de données.
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;

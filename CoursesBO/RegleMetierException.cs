@@ -1,4 +1,5 @@
-﻿using System;
+﻿// Signale une règle non respectée et, si besoin, le champ à corriger.
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;

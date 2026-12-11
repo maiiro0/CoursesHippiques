@@ -1,3 +1,4 @@
+// Définit les opérations sur les chevaux, dont le filtre par entraîneur.
 using System;
 using System.Collections.Generic;
 using System.Linq;

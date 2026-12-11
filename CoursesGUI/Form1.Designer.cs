@@ -1,4 +1,5 @@
-﻿namespace CoursesGUI
+﻿// Dispose les boutons Chevaux, Entraîneurs et Déconnexion.
+namespace CoursesGUI
 {
     // Les deux branches utilisaient le nom Form1 pour deux fenêtres différentes.
     // Form1 reste le menu. La grille et ses boutons sont regroupés dans FrmEntraineurs.

@@ -1,4 +1,5 @@
-﻿using System;
+﻿// Initialise les services et ouvre le menu après une connexion réussie.
+using System;
 using System.Configuration;
 using System.Windows.Forms;
 using CoursesBLL;

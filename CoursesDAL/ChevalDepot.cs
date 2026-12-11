@@ -1,3 +1,4 @@
+// Lit et enregistre les chevaux, les filtre par entraîneur ou les supprime.
 using System;
 using System.Collections.Generic;
 using System.Configuration;

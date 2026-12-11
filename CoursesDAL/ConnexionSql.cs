@@ -1,3 +1,4 @@
+// Ouvre une connexion à SQL Server à la demande d’un dépôt.
 using System;
 using System.Data.SqlClient;
 

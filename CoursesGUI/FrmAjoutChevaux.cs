@@ -1,4 +1,5 @@
-﻿using CoursesBLL;
+﻿// Charge les choix et envoie la fiche du cheval à la BLL pour validation.
+using CoursesBLL;
 using CoursesBO;
 using System;
 using System.Collections.Generic;
@@ -68,6 +69,20 @@ namespace CoursesGUI
                 cboProprietaire.SelectedIndex = -1;
                 cboEntraineur.SelectedIndex = -1;
             }
+
+            AfficherAge();
+        }
+
+        private void dtpNaissance_ValueChanged(object sender, EventArgs e)
+        {
+            AfficherAge();
+        }
+
+        // L'âge n'est pas saisi : il est calculé à partir de la date de naissance.
+        private void AfficherAge()
+        {
+            int age = Ages.EnAnnees(dtpNaissance.Value.Date, DateTime.Today);
+            lblAgeValeur.Text = age + (age > 1 ? " ans" : " an");
         }
 
         private static void Remplir(ComboBox cbo, List<Choix> choix)

@@ -1,4 +1,5 @@
-﻿using System.Data.SqlClient;
+﻿// Recherche un compte en base à partir du pseudo saisi.
+using System.Data.SqlClient;
 using CoursesBO;
 
 namespace CoursesDAL

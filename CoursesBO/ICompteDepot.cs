@@ -1,3 +1,4 @@
+// Définit la recherche d’un compte par pseudo.
 using System;
 using System.Collections.Generic;
 using System.Linq;

@@ -1,3 +1,4 @@
+// Définit les opérations de gestion des entraîneurs.
 using System;
 using System.Collections.Generic;
 using System.Linq;

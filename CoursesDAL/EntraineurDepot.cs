@@ -1,3 +1,4 @@
+// Gère les fiches des entraîneurs et compte leurs chevaux en base.
 using System;
 using System.Collections.Generic;
 using System.Data;

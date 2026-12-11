@@ -1,3 +1,4 @@
+// Résume un entraîneur et son nombre de chevaux pour la liste.
 using System;
 using System.Collections.Generic;
 using System.Linq;

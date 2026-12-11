@@ -1,3 +1,4 @@
+// Vérifie les identifiants et gère la connexion et la déconnexion.
 using CoursesBO;
 
 namespace CoursesBLL

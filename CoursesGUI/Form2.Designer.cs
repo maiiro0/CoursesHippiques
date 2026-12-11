@@ -1,3 +1,4 @@
+// Dispose les champs de l’entraîneur et la grille de ses chevaux.
 namespace CoursesGUI
 {
     partial class Form2
@@ -188,6 +189,7 @@ namespace CoursesGUI
             this.dgvChevaux.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvChevaux.Size = new System.Drawing.Size(556, 226);
             this.dgvChevaux.TabIndex = 0;
+            this.dgvChevaux.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvChevaux_CellDoubleClick);
 
             // colChevalNom
             this.colChevalNom.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
