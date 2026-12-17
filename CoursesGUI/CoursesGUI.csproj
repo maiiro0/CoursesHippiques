@@ -59,8 +59,14 @@
     <Compile Include="FrmAjoutChevaux.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FrmAjoutCourses.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FrmAjoutChevaux.Designer.cs">
       <DependentUpon>FrmAjoutChevaux.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmAjoutCourses.Designer.cs">
+      <DependentUpon>FrmAjoutCourses.cs</DependentUpon>
     </Compile>
     <Compile Include="FrmChevaux.cs">
       <SubType>Form</SubType>
@@ -99,6 +105,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmAjoutChevaux.resx">
       <DependentUpon>FrmAjoutChevaux.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmAjoutCourses.resx">
+      <DependentUpon>FrmAjoutCourses.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmChevaux.resx">
       <DependentUpon>FrmChevaux.cs</DependentUpon>

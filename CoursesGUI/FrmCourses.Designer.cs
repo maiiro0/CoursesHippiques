@@ -56,6 +56,7 @@
             this.btnModifierCourses.TabIndex = 9;
             this.btnModifierCourses.Text = "Modifier";
             this.btnModifierCourses.UseVisualStyleBackColor = true;
+            this.btnModifierCourses.Click += new System.EventHandler(this.btnModifierCourse_Click);
             // 
             // btnAjouterCourses
             // 
@@ -99,7 +100,7 @@
             this.Controls.Add(this.btnAjouterCourses);
             this.Controls.Add(this.dgvCourses);
             this.Name = "FrmCourses";
-            this.Text = "FrmCourses";
+            this.Text = "Liste des courses";
             ((System.ComponentModel.ISupportInitialize)(this.dgvCourses)).EndInit();
             this.ResumeLayout(false);
 

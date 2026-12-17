@@ -43,6 +43,42 @@ namespace CoursesGUI
             }
         }
 
+        // TODO Ajout : créer ici btnAjouterCourse_Click et le relier au bouton Ajouter dans le concepteur.
+        // Ouvrir FrmAjoutCourses(null) puis appeler ChargerCourses() si la fiche renvoie DialogResult.OK.
+
+        private void btnModifierCourse_Click(object sender, EventArgs e)
+        {
+            if (dgvCourses.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Sélectionnez une course à modifier.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            try
+            {
+                // La ligne affiche le nom de l'hippodrome. On relit la fiche pour avoir son identifiant.
+                int idCourse = ((LigneCourse)dgvCourses.SelectedRows[0].DataBoundItem).Id;
+                Course course = GestionCourses.GetCourse(idCourse);
+                if (course == null)
+                {
+                    MessageBox.Show("Cette course n'existe plus. La liste va être actualisée.");
+                    ChargerCourses();
+                    return;
+                }
+
+                // Comme pour les chevaux, on actualise la liste après validation.
+                using (FrmAjoutCourses details = new FrmAjoutCourses(course))
+                {
+                    if (details.ShowDialog() == DialogResult.OK)
+                        ChargerCourses();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Erreur: " + ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
         private void btnSupprimerCourse_Click(object sender, EventArgs e)
         {
             if (dgvCourses.SelectedRows.Count == 0)
