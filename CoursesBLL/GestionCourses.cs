@@ -1,4 +1,4 @@
-﻿// Appelle le dépôt des courses pour répondre aux demandes du formulaire.
+// Appelle le dépôt des courses pour répondre aux demandes du formulaire.
 using CoursesBO;
 using System;
 using System.Collections.Generic;
@@ -61,12 +61,8 @@ namespace CoursesBLL
             return Referentiel().Hippodromes();
         }
 
-        // TODO Ajout : regrouper les contrôles ci-dessous dans VerifierCourse, comme pour les chevaux.
-        // Créer ici CreerCourse(Course c) et appeler VerifierCourse dans les deux méthodes.
-        // CreerCourse renverra l’identifiant obtenu avec Courses().Ajouter(c).
-
-        // On vérifie la saisie avant de transmettre la course au dépôt.
-        public static void ModifierCourse(Course c)
+        // Regroupe les vérifications pour CreerCourse et ModifierCourse
+        private static void VerifierCourse(Course c)
         {
             if (string.IsNullOrWhiteSpace(c.Nom) || c.Nom.Length > 50)
                 throw new RegleMetierException("Le libellé est obligatoire (50 caractères maximum).", "Nom");
@@ -83,7 +79,19 @@ namespace CoursesBLL
             if (c.PremiereAllocation < 0 || c.DeuxiemeAllocation < 0 || c.TroisiemeAllocation < 0
                 || c.QuatriemeAllocation < 0 || c.CinquiemeAllocation < 0)
                 throw new RegleMetierException("Les allocations ne peuvent pas être négatives.");
+        }
 
+        // Crée une nouvelle course après validation
+        public static int CreerCourse(Course c)
+        {
+            VerifierCourse(c);
+            return Courses().Ajouter(c);
+        }
+
+        // Modifie une course existante après validation
+        public static void ModifierCourse(Course c)
+        {
+            VerifierCourse(c);
             Courses().Modifier(c);
         }
 

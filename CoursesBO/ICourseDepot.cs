@@ -11,7 +11,8 @@ namespace CoursesBO
         // La fiche d'une seule course contient l'identifiant de l'hippodrome.
         Course Lire(int id);
 
-        // TODO Ajout : déclarer ici int Ajouter(Course course), comme dans IChevalDepot.
+        // Renvoie l'identifiant attribué par la base.
+        int Ajouter(Course course);
 
         void Modifier(Course course);
         void Supprimer(int id);

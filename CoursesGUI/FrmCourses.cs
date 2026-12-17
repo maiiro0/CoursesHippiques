@@ -36,6 +36,20 @@ namespace CoursesGUI
                 // L'identifiant sert à retrouver la course, inutile de l'afficher.
                 if (dgvCourses.Columns["Id"] != null)
                     dgvCourses.Columns["Id"].Visible = false;
+
+                Titrer("Date", "Date", "dd/MM/yyyy");
+                Titrer("NbChevaux", "Chevaux max.");
+                Titrer("Nom", "Libellé");
+                Titrer("Sexe", "Sexe");
+                Titrer("AgeMin", "Âge min.");
+                Titrer("AgeMax", "Âge max.");
+                Titrer("PremiereAllocation", "1re alloc. (€)", "N0");
+                Titrer("DeuxiemeAllocation", "2e alloc. (€)", "N0");
+                Titrer("TroisiemeAllocation", "3e alloc. (€)", "N0");
+                Titrer("QuatriemeAllocation", "4e alloc. (€)", "N0");
+                Titrer("CinquiemeAllocation", "5e alloc. (€)", "N0");
+                Titrer("Hyppodrome", "Hippodrome");
+                dgvCourses.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
             }
             catch (Exception ex)
             {
@@ -43,8 +57,24 @@ namespace CoursesGUI
             }
         }
 
-        // TODO Ajout : créer ici btnAjouterCourse_Click et le relier au bouton Ajouter dans le concepteur.
-        // Ouvrir FrmAjoutCourses(null) puis appeler ChargerCourses() si la fiche renvoie DialogResult.OK.
+        // Met des titres lisibles sur les colonnes du tableau.
+        private void Titrer(string colonne, string titre, string format = null)
+        {
+            DataGridViewColumn col = dgvCourses.Columns[colonne];
+            if (col == null) return;
+            col.HeaderText = titre;
+            if (format != null) col.DefaultCellStyle.Format = format;
+        }
+
+        private void btnAjouterCourse_Click(object sender, EventArgs e)
+        {
+            // null ouvre une fiche vierge.
+            using (FrmAjoutCourses details = new FrmAjoutCourses(null))
+            {
+                if (details.ShowDialog(this) == DialogResult.OK)
+                    ChargerCourses();
+            }
+        }
 
         private void btnModifierCourse_Click(object sender, EventArgs e)
         {
@@ -89,14 +119,14 @@ namespace CoursesGUI
 
             int idCourse = ((LigneCourse)dgvCourses.SelectedRows[0].DataBoundItem).Id;
 
-            if (MessageBox.Show("Êtes-vous sûr de vouloir supprimer cet course ?", "Confirmation",
+            if (MessageBox.Show("Êtes-vous sûr de vouloir supprimer cette course ?", "Confirmation",
                     MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 try
                 {
                     GestionCourses.SupprimerCourse(idCourse);
                     ChargerCourses();
-                    MessageBox.Show("Course supprimé avec succès", "Succès", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Course supprimée avec succès", "Succès", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 catch (Exception ex)
                 {

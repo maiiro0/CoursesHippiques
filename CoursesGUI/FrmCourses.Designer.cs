@@ -68,6 +68,7 @@
             this.btnAjouterCourses.TabIndex = 8;
             this.btnAjouterCourses.Text = "Ajouter";
             this.btnAjouterCourses.UseVisualStyleBackColor = true;
+            this.btnAjouterCourses.Click += new System.EventHandler(this.btnAjouterCourse_Click);
             // 
             // dgvCourses
             // 
@@ -100,6 +101,7 @@
             this.Controls.Add(this.btnAjouterCourses);
             this.Controls.Add(this.dgvCourses);
             this.Name = "FrmCourses";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Liste des courses";
             ((System.ComponentModel.ISupportInitialize)(this.dgvCourses)).EndInit();
             this.ResumeLayout(false);

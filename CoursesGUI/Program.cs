@@ -1,4 +1,4 @@
-﻿// Initialise les services et ouvre le menu après une connexion réussie.
+// Initialise les services et ouvre le menu après une connexion réussie.
 using System;
 using System.Configuration;
 using System.Windows.Forms;
@@ -9,9 +9,7 @@ namespace CoursesGUI
 {
     internal static class Program
     {
-        /// <summary>
         /// Point d'entrée principal de l'application.
-        /// </summary>
         [STAThread]
         static void Main()
         {
@@ -26,7 +24,6 @@ namespace CoursesGUI
                 MessageBox.Show("Ajoute la connexion Courses dans App.config.");
                 return;
             }
-
             // Une seule connexion partagée par les dépôts (comptes, chevaux, référentiels).
             var connexion = new ConnexionSql(config.ConnectionString);
 
