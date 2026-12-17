@@ -1,14 +1,12 @@
-﻿using CoursesBO;
+﻿// Lit les courses et permet de supprimer une course par son identifiant.
+using CoursesBO;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace CoursesDAL
 {
-    public class CourseDepot
+    public class CourseDepot : ICourseDepot
     {
         private readonly ConnexionSql db;
 
@@ -17,22 +15,24 @@ namespace CoursesDAL
             this.db = db;
         }
 
+        // La jointure récupère le nom de l’hippodrome pour le tableau.
+        // Les noms après AS sont ceux utilisés par le reader.
         private const string RequeteBase = @"
-            SELECT c.id_course,
-                   c.date_course,
-                   c.nb_chevaux_autorises_course,
-                   c.libelle_course,
-                   c.sexe_condition_course,
-                   c.age_min_condition_course,
-                   c.age_max_condition_course,
-                   c.premiere_allocation,
-                   c.deuxieme_allocation,
-                   c.troisieme_allocation,
-                   c.quatrieme_allocation,
-                   c.cinquieme_allocation,
-                   hy.libelle_hippodrome AS Hyppodrome,
+            SELECT c.id_course AS Id,
+                   c.date_course AS Date,
+                   c.nb_chevaux_autorises_course AS NbChevaux,
+                   c.libelle_course AS Nom,
+                   c.sexe_condition_course AS Sexe,
+                   c.age_min_condition_course AS AgeMin,
+                   c.age_max_condition_course AS AgeMax,
+                   c.premiere_allocation AS PremiereAllocation,
+                   c.deuxieme_allocation AS DeuxiemeAllocation,
+                   c.troisieme_allocation AS TroisiemeAllocation,
+                   c.quatrieme_allocation AS QuatriemeAllocation,
+                   c.cinquieme_allocation AS CinquiemeAllocation,
+                   hy.libelle_hyppodrome AS Hyppodrome
             FROM dbo.course c
-            JOIN dbo.Hyppodrome hy ON hy. id_hippodrome = c.id_hippodrome";
+            JOIN dbo.hyppodrome hy ON hy.id_hyppodrome = c.id_hyppodrome";
 
         public List<LigneCourse> Lister()
         {
@@ -51,6 +51,7 @@ namespace CoursesDAL
                     cmd.CommandText = requete;
                     using (SqlDataReader reader = cmd.ExecuteReader())
                     {
+                        // Chaque ligne lue en base correspond à une course du tableau.
                         while (reader.Read())
                         {
                             courses.Add(new LigneCourse
@@ -58,10 +59,12 @@ namespace CoursesDAL
                                 Id = (int)reader["Id"],
                                 Date = (DateTime)reader["Date"],
                                 NbChevaux = (int)reader["NbChevaux"],
-                                Nom = reader["Nom"].ToString(),
-                                Sexe = (char)reader["Sexe"],
-                                AgeMin = (int)reader["AgeMin"],
-                                AgeMax = (int)reader["AgeMax"],
+                                Nom = reader["Nom"].ToString().TrimEnd(),
+                                // Le champ nchar(5) ajoute des espaces après M ou F.
+                                Sexe = reader["Sexe"].ToString().TrimEnd(),
+                                // Si la base renvoie NULL, la case reste vide.
+                                AgeMin = reader["AgeMin"] as int?,
+                                AgeMax = reader["AgeMax"] as int?,
                                 PremiereAllocation = (int)reader["PremiereAllocation"],
                                 DeuxiemeAllocation = (int)reader["DeuxiemeAllocation"],
                                 TroisiemeAllocation = (int)reader["TroisiemeAllocation"],
@@ -75,13 +78,13 @@ namespace CoursesDAL
             }
             catch (SqlException ex)
             {
-                throw new Exception("Erreur SQL lors de la lecture des chevaux: " + ex.Message);
+                throw new Exception("Erreur SQL lors de la lecture des courses: " + ex.Message);
             }
 
             return courses;
         }
 
-        // Relit une course avec ses quatre identifiants ; null s'il n'existe plus
+        // Renvoie null si la course a été supprimée.
         public Course Lire(int id)
         {
             using (SqlConnection cn = db.Ouvrir())
@@ -94,20 +97,25 @@ namespace CoursesDAL
                 using (SqlDataReader monReader = cmd.ExecuteReader())
                 {
 
+                    // Read avance sur la première ligne et renvoie false si elle n’existe pas.
+                    if (!monReader.Read())
+                        return null;
+
+                    // Pour la fiche, on récupère l’identifiant de l’hippodrome.
                     Course uneCourse = new Course();
-                    uneCourse.id_course = (int)monReader["id_course"];
-                    uneCourse.Date_course = (DateTime)monReader["date_course"];
-                    uneCourse.nb_chevaux_autorises_course = (int)monReader["nb_chevaux_autorises_course"];
-                    uneCourse.libelle_course = monReader["libelle_course"].ToString();
-                    uneCourse.sexe_condition_course = monReader["sexe_condition_course"].ToString();
-                    uneCourse.age_min_condition_course = (int)monReader["age_min_condition_course"];
-                    uneCourse.age_max_condition_course = (int)monReader["age_max_condition_course"];
-                    uneCourse.premiere_allocation = (int)monReader["premiere_allocation"];
-                    uneCourse.deuxieme_allocation = (int)monReader["deuxieme_allocation"];
-                    uneCourse.troisieme_allocation = (int)monReader["troisieme_allocation"];
-                    uneCourse.quatrieme_allocation = (int)monReader["quatrieme_allocation"];
-                    uneCourse.cinquieme_allocation = (int)monReader["cinquieme_allocation"];
-                    uneCourse.id_hyppodrome = monReader["id_hyppodrome"].ToString();
+                    uneCourse.Id = (int)monReader["id_course"];
+                    uneCourse.Date = (DateTime)monReader["date_course"];
+                    uneCourse.NbChevaux = (int)monReader["nb_chevaux_autorises_course"];
+                    uneCourse.Nom = monReader["libelle_course"].ToString().TrimEnd();
+                    uneCourse.Sexe = monReader["sexe_condition_course"].ToString().TrimEnd();
+                    uneCourse.AgeMin = monReader["age_min_condition_course"] as int?;
+                    uneCourse.AgeMax = monReader["age_max_condition_course"] as int?;
+                    uneCourse.PremiereAllocation = (int)monReader["premiere_allocation"];
+                    uneCourse.DeuxiemeAllocation = (int)monReader["deuxieme_allocation"];
+                    uneCourse.TroisiemeAllocation = (int)monReader["troisieme_allocation"];
+                    uneCourse.QuatriemeAllocation = (int)monReader["quatrieme_allocation"];
+                    uneCourse.CinquiemeAllocation = (int)monReader["cinquieme_allocation"];
+                    uneCourse.IdHyppodrome = (int)monReader["id_hyppodrome"];
                     return uneCourse;
                 }
             }      
@@ -179,22 +187,14 @@ namespace CoursesDAL
             }
         }*/
 
-        // Cette méthode supprime de la BD un utilisateur dont l'id est passé en paramètre
         public void Supprimer(int id)
         {
-            try
+            using (SqlConnection cn = db.Ouvrir())
+            using (SqlCommand cmd = cn.CreateCommand())
             {
-                using (SqlConnection cn = db.Ouvrir())
-                using (SqlCommand cmd = cn.CreateCommand())
-                {
-                    cmd.CommandText = "DELETE FROM dbo.course WHERE id_course = @id";
-                    cmd.Parameters.AddWithValue("@id", id);
-                    cmd.ExecuteNonQuery();
-                }
-            }
-            catch (SqlException ex)
-            {
-                throw;
+                cmd.CommandText = "DELETE FROM dbo.course WHERE id_course = @id";
+                cmd.Parameters.AddWithValue("@id", id);
+                cmd.ExecuteNonQuery();
             }
         }
     }

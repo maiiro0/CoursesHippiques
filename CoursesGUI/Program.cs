@@ -37,7 +37,9 @@ namespace CoursesGUI
             var service = new AuthentificationService(depot, session);
 
             // La BLL reçoit ses dépôts dès le démarrage, avant l'ouverture des listes.
-            GestionChevaux.Initialiser(new ChevalDepot(connexion), new ReferentielDepotSql(connexion));
+            var referentiels = new ReferentielDepotSql(connexion);
+            GestionChevaux.Initialiser(new ChevalDepot(connexion), referentiels);
+            GestionCourses.Initialiser(new CourseDepot(connexion), referentiels);
 
             // Chaque passage dans la boucle commence sur l'écran de connexion.
             bool revenir = true;

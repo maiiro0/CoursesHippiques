@@ -53,6 +53,7 @@
     <!-- La fusion réunit les fichiers des deux branches dans la même bibliothèque :
          CompteDepotSql lit les comptes, EntraineurDepot gère les entraîneurs et ChevalDepot lit leurs chevaux. -->
     <Compile Include="ChevalDepot.cs" />
+    <Compile Include="CourseDepot.cs" />
     <Compile Include="CompteDepotSql.cs" />
     <Compile Include="ConnexionSql.cs" />
     <Compile Include="CoursesDAO.cs" />

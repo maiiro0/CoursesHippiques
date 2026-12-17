@@ -1,27 +1,107 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿// Décrit une course, ses conditions de participation et ses allocations.
+using System;
 
 namespace CoursesBO
 {
     public class Course
     {
-        private int id_course { get; set; }
-        private DateTime date_course { get; set; }
-        private int nb_chevaux_autorises_course { get; set; }
-        private string libelle_course { get; set; }
-        private char sexe_condition_course { get; set; }
-        private int age_min_condition_course { get; set; }
-        private int age_max_condition_course { get; set; }
-        private int premiere_allocation { get; set; }
-        private int deuxieme_allocation { get; set; }
-        private int troisieme_allocation { get; set; }
-        private int quatrieme_allocation { get; set; }
-        private int cinquieme_allocation { get; set; }
-        private int id_hyppodrome{ get; set; }
+        // Comme pour Cheval, le dépôt utilise les propriétés publiques.
+        private int id;
+        private DateTime date;
+        private int nbChevaux;
+        private string nom;
+        // Une course peut ne pas imposer de sexe ni de limite d'âge.
+        // Le ? permet de garder un âge vide quand la base renvoie NULL.
+        private string sexe;
+        private int? ageMin;
+        private int? ageMax;
 
-    } 
+        // Montants versés aux cinq premiers de la course.
+        private int premiereAllocation;
+        private int deuxiemeAllocation;
+        private int troisiemeAllocation;
+        private int quatriemeAllocation;
+        private int cinquiemeAllocation;
+
+        // La fiche garde l'identifiant de l'hippodrome pour le lien avec la base.
+        private int idHyppodrome;
+
+        public int Id
+        {
+            get { return id; }
+            set { id = value; }
+        }
+
+        public DateTime Date
+        {
+            get { return date; }
+            set { date = value; }
+        }
+
+        public int NbChevaux
+        {
+            get { return nbChevaux; }
+            set { nbChevaux = value; }
+        }
+
+        public string Nom
+        {
+            get { return nom; }
+            set { nom = value; }
+        }
+
+        public string Sexe
+        {
+            get { return sexe; }
+            set { sexe = value; }
+        }
+
+        public int? AgeMin
+        {
+            get { return ageMin; }
+            set { ageMin = value; }
+        }
+
+        public int? AgeMax
+        {
+            get { return ageMax; }
+            set { ageMax = value; }
+        }
+
+        public int PremiereAllocation
+        {
+            get { return premiereAllocation; }
+            set { premiereAllocation = value; }
+        }
+
+        public int DeuxiemeAllocation
+        {
+            get { return deuxiemeAllocation; }
+            set { deuxiemeAllocation = value; }
+        }
+
+        public int TroisiemeAllocation
+        {
+            get { return troisiemeAllocation; }
+            set { troisiemeAllocation = value; }
+        }
+
+        public int QuatriemeAllocation
+        {
+            get { return quatriemeAllocation; }
+            set { quatriemeAllocation = value; }
+        }
+
+        public int CinquiemeAllocation
+        {
+            get { return cinquiemeAllocation; }
+            set { cinquiemeAllocation = value; }
+        }
+
+        public int IdHyppodrome
+        {
+            get { return idHyppodrome; }
+            set { idHyppodrome = value; }
+        }
+    }
 }
-

@@ -1,8 +1,6 @@
-﻿using System;
+﻿// Fournit les données d'une ligne du tableau avec le nom de l'hippodrome.
+using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace CoursesBO
 {
@@ -12,9 +10,9 @@ namespace CoursesBO
         public DateTime Date { get; set; }
         public int NbChevaux { get; set; }
         public string Nom { get; set; }
-        public char Sexe { get; set; }
-        public int AgeMin { get; set; }
-        public int AgeMax { get; set; }
+        public string Sexe { get; set; }
+        public int? AgeMin { get; set; }
+        public int? AgeMax { get; set; }
         public int PremiereAllocation { get; set; }
         public int DeuxiemeAllocation { get; set; }
         public int TroisiemeAllocation { get; set; }

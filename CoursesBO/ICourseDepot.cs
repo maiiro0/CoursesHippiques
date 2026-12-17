@@ -1,18 +1,16 @@
-﻿using System;
+﻿// Regroupe les méthodes du dépôt utilisées par GestionCourses.
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace CoursesBO
 {
     public interface ICourseDepot
     {
-            List<Course> Lister();
-            Course Lire(int id);
-            /*int Ajouter(Course course);
-            void Modifier(Course course);*/
-            void Supprimer(int id);
-        
+        // La liste affiche le nom de l'hippodrome.
+        List<LigneCourse> Lister();
+
+        // La fiche d'une seule course contient l'identifiant de l'hippodrome.
+        Course Lire(int id);
+
+        void Supprimer(int id);
     }
 }

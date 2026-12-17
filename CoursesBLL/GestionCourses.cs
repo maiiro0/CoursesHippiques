@@ -1,10 +1,7 @@
-﻿using CoursesBO;
+﻿// Appelle le dépôt des courses pour répondre aux demandes du formulaire.
+using CoursesBO;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using CoursesDAL;
 
 namespace CoursesBLL
 {
@@ -36,7 +33,7 @@ namespace CoursesBLL
         private static ICourseDepot Courses()
         {
             if (depotCourse == null)
-                throw new InvalidOperationException("GestionChevaux.Initialiser doit être appelée au démarrage (Program.cs).");
+                throw new InvalidOperationException("GestionCourses.Initialiser doit être appelée au démarrage (Program.cs).");
             return depotCourse;
         }
 
@@ -47,7 +44,7 @@ namespace CoursesBLL
             return depotReferentiels;
         }
 
-        // Méthode qui renvoit une List d'objets Courses en faisant appel à la méthode ListerCourses() de la DAL
+        // Le formulaire attend une LigneCourse par course à afficher.
         public static List<LigneCourse> GetCourses()
         {
             return Courses().Lister(); 
@@ -109,7 +106,7 @@ namespace CoursesBLL
             Chevaux().Modifier(c);
         }
         */
-        // Méthode qui supprime une Course avec la méthode DeleteCourse de la DAL
+        // On transmet au dépôt l’identifiant de la course sélectionnée.
         public static void SupprimerCourse(int id)
         {
             Courses().Supprimer(id);

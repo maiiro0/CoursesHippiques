@@ -45,6 +45,7 @@
     <!-- Le service décide si le compte peut entrer. SessionUtilisateur conserve son identifiant jusqu'à la déconnexion. -->
     <Compile Include="AuthentificationService.cs" />
     <Compile Include="GestionChevaux.cs" />
+    <Compile Include="GestionCourses.cs" />
     <Compile Include="SessionUtilisateur.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
