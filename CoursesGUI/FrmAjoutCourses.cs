@@ -1,4 +1,4 @@
-﻿// Affiche la course choisie dans la liste et transmet les modifications à la BLL.
+﻿// Fiche d'ajout ou de modification d'une course, enregistrée par la BLL.
 using CoursesBLL;
 using CoursesBO;
 using System;
@@ -27,9 +27,18 @@ namespace CoursesGUI
                 cboHippodrome.ValueMember = "Id";
                 cboHippodrome.DataSource = GestionCourses.Hippodromes();
 
-                // TODO Ajout : comme dans FrmAjoutChevaux_Load, garder le chargement des hippodromes au-dessus.
-                // Si course est null, afficher « Ajouter une course » et laisser la fiche vierge.
-                // Sinon, préremplir les champs avec le bloc ci-dessous, jusqu’à la cinquième allocation.
+                // null = ajout : on laisse la fiche vierge.
+                if (course == null)
+                {
+                    Text = "Ajouter une course";
+                    cboHippodrome.SelectedIndex = -1;
+                    cboSexe.SelectedIndex = 0;
+                    dtpDate.Value = DateTime.Today;
+                    return;
+                }
+
+                // Modification : on préremplit la fiche.
+                Text = "Modifier une course";
                 cboHippodrome.SelectedValue = course.IdHyppodrome;
 
                 txtNom.Text = course.Nom;
@@ -73,8 +82,8 @@ namespace CoursesGUI
             {
                 // On reprend l'identifiant de la course, les autres valeurs viennent de la fiche.
                 Course c = new Course();
-                // TODO Ajout : reprendre course.Id seulement en modification. Pour une nouvelle course, laisser Id à 0.
-                c.Id = course.Id;
+                // Une nouvelle course garde l'identifiant 0.
+                c.Id = course != null ? course.Id : 0;
                 c.Nom = txtNom.Text.Trim();
                 c.Date = dtpDate.Value.Date;
                 c.NbChevaux = (int)numChevaux.Value;
@@ -92,10 +101,11 @@ namespace CoursesGUI
                 c.QuatriemeAllocation = (int)numQuatrieme.Value;
                 c.CinquiemeAllocation = (int)numCinquieme.Value;
 
-                // TODO Ajout : si c.Id vaut 0, appeler GestionCourses.CreerCourse(c).
-                // Sinon, conserver l’appel à ModifierCourse ci-dessous.
-                GestionCourses.ModifierCourse(c);
-                // La liste se recharge uniquement si la modification a réussi.
+                if (c.Id > 0)
+                    GestionCourses.ModifierCourse(c);
+                else
+                    GestionCourses.CreerCourse(c);
+                // La liste se recharge uniquement si l'enregistrement a réussi.
                 DialogResult = DialogResult.OK;
                 Close();
             }

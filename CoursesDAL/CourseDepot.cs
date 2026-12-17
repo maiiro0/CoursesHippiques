@@ -1,4 +1,4 @@
-﻿// Lit les courses et permet de supprimer une course par son identifiant.
+// Lit les courses et permet de supprimer une course par son identifiant.
 using CoursesBO;
 using System;
 using System.Collections.Generic;
@@ -120,10 +120,45 @@ namespace CoursesDAL
                 }
             }      
         }
-        // TODO Ajout : écrire ici Ajouter(Course course) sur le modèle de ChevalDepot.Ajouter.
-        // Insérer les champs de la fiche dans dbo.course sans fournir id_course.
-        // Renvoyer l’identifiant créé par SQL Server et garder NULL pour les conditions non renseignées.
 
+        private static RegleMetierException ReferenceRefusee(SqlException ex)
+        {
+            return new RegleMetierException("L'hippodrome choisi n'existe plus.", "Hippodrome", ex);
+        }
+
+        // Insère la course et renvoie l'identifiant créé par SQL Server.
+        public int Ajouter(Course uneCourse)
+        {
+            try
+            {
+                using (SqlConnection cn = db.Ouvrir())
+                using (SqlCommand cmd = cn.CreateCommand())
+                {
+                    cmd.CommandText = @"INSERT dbo.course
+                        (date_course, nb_chevaux_autorises_course, libelle_course, sexe_condition_course, age_min_condition_course, age_max_condition_course, premiere_allocation, deuxieme_allocation, troisieme_allocation, quatrieme_allocation, cinquieme_allocation, id_hyppodrome)
+                        OUTPUT INSERTED.id_course
+                        VALUES (@date, @nbChevauxAutorises, @libelle, @sexe, @ageMin, @ageMax, @alloc1, @alloc2, @alloc3, @alloc4, @alloc5, @idHyppodrome)";
+                    cmd.Parameters.AddWithValue("@date", uneCourse.Date.Date);
+                    cmd.Parameters.AddWithValue("@nbChevauxAutorises", uneCourse.NbChevaux);
+                    cmd.Parameters.AddWithValue("@libelle", uneCourse.Nom);
+                    cmd.Parameters.AddWithValue("@sexe", string.IsNullOrEmpty(uneCourse.Sexe) ? (object)DBNull.Value : uneCourse.Sexe);
+                    cmd.Parameters.AddWithValue("@ageMin", (object)uneCourse.AgeMin ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@ageMax", (object)uneCourse.AgeMax ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@alloc1", uneCourse.PremiereAllocation);
+                    cmd.Parameters.AddWithValue("@alloc2", uneCourse.DeuxiemeAllocation);
+                    cmd.Parameters.AddWithValue("@alloc3", uneCourse.TroisiemeAllocation);
+                    cmd.Parameters.AddWithValue("@alloc4", uneCourse.QuatriemeAllocation);
+                    cmd.Parameters.AddWithValue("@alloc5", uneCourse.CinquiemeAllocation);
+                    cmd.Parameters.AddWithValue("@idHyppodrome", uneCourse.IdHyppodrome);
+                    return (int)cmd.ExecuteScalar();
+                }
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == 547) throw ReferenceRefusee(ex);   // clé étrangère refusée
+                throw;
+            }
+        }
         // On conserve le code de la course sélectionnée dans la liste.
         public void Modifier(Course course)
         {
@@ -179,7 +214,17 @@ namespace CoursesDAL
             {
                 cmd.CommandText = "DELETE FROM dbo.course WHERE id_course = @id";
                 cmd.Parameters.AddWithValue("@id", id);
-                cmd.ExecuteNonQuery();
+                try
+                {
+                    cmd.ExecuteNonQuery();
+                }
+                catch (SqlException ex)
+                {
+                    // 547 : des chevaux sont encore engagés dans cette course.
+                    if (ex.Number == 547)
+                        throw new RegleMetierException("Impossible de supprimer : des chevaux sont engagés dans cette course.", null, ex);
+                    throw;
+                }
             }
         }
     }
