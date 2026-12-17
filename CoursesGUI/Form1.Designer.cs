@@ -36,11 +36,12 @@ namespace CoursesGUI
             this.btnEntraineurs = new System.Windows.Forms.Button();
             this.btnDeconnexion = new System.Windows.Forms.Button();
             this.btnChevaux = new System.Windows.Forms.Button();
+            this.btnCourses = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // btnEntraineurs
             // 
-            this.btnEntraineurs.Location = new System.Drawing.Point(20, 20);
+            this.btnEntraineurs.Location = new System.Drawing.Point(146, 28);
             this.btnEntraineurs.Name = "btnEntraineurs";
             this.btnEntraineurs.Size = new System.Drawing.Size(120, 30);
             this.btnEntraineurs.TabIndex = 0;
@@ -48,7 +49,7 @@ namespace CoursesGUI
             // 
             // btnDeconnexion
             // 
-            this.btnDeconnexion.Location = new System.Drawing.Point(272, 20);
+            this.btnDeconnexion.Location = new System.Drawing.Point(398, 28);
             this.btnDeconnexion.Name = "btnDeconnexion";
             this.btnDeconnexion.Size = new System.Drawing.Size(120, 30);
             this.btnDeconnexion.TabIndex = 1;
@@ -56,17 +57,27 @@ namespace CoursesGUI
             // 
             // btnChevaux
             // 
-            this.btnChevaux.Location = new System.Drawing.Point(146, 20);
+            this.btnChevaux.Location = new System.Drawing.Point(272, 28);
             this.btnChevaux.Name = "btnChevaux";
             this.btnChevaux.Size = new System.Drawing.Size(120, 30);
             this.btnChevaux.TabIndex = 2;
             this.btnChevaux.Text = "Chevaux";
             // 
+            // btnCourses
+            // 
+            this.btnCourses.Location = new System.Drawing.Point(26, 28);
+            this.btnCourses.Name = "btnCourses";
+            this.btnCourses.Size = new System.Drawing.Size(114, 30);
+            this.btnCourses.TabIndex = 3;
+            this.btnCourses.Text = "Courses";
+            this.btnCourses.UseVisualStyleBackColor = true;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(416, 70);
+            this.ClientSize = new System.Drawing.Size(542, 81);
+            this.Controls.Add(this.btnCourses);
             this.Controls.Add(this.btnChevaux);
             this.Controls.Add(this.btnEntraineurs);
             this.Controls.Add(this.btnDeconnexion);
@@ -79,5 +90,6 @@ namespace CoursesGUI
         #endregion
 
         private System.Windows.Forms.Button btnChevaux;
+        private System.Windows.Forms.Button btnCourses;
     }
 }
