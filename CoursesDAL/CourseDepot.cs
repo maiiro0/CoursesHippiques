@@ -120,72 +120,57 @@ namespace CoursesDAL
                 }
             }      
         }
-        /*
-        // Cette méthode insert un cheval passé en paramètre dans la BD
-        public int Ajouter(Cheval unCheval)
+        // TODO Ajout : écrire ici Ajouter(Course course) sur le modèle de ChevalDepot.Ajouter.
+        // Insérer les champs de la fiche dans dbo.course sans fournir id_course.
+        // Renvoyer l’identifiant créé par SQL Server et garder NULL pour les conditions non renseignées.
+
+        // On conserve le code de la course sélectionnée dans la liste.
+        public void Modifier(Course course)
         {
-            try
+            using (SqlConnection cn = db.Ouvrir())
+            using (SqlCommand cmd = cn.CreateCommand())
             {
-                using (SqlConnection cn = db.Ouvrir())
-                using (SqlCommand cmd = cn.CreateCommand())
-                {
-                    cmd.CommandText = @"INSERT dbo.cheval
-                        (nom_cheval, date_naissance_cheval, sexe_cheval, nom_pere_cheval, nom_mere_cheval,
-                        id_couleur, id_specialite, id_proprietaire, id_entraineur)
-                        OUTPUT INSERTED.id_cheval
-                        VALUES (@nom, @date, @sexe, @pere, @mere, @couleur, @spec, @proprio, @ent)";
-                    cmd.Parameters.AddWithValue("@nom", unCheval.Nom.Trim());
-                    cmd.Parameters.AddWithValue("@date", unCheval.Naissance.Date);
-                    cmd.Parameters.AddWithValue("@sexe", (byte)(unCheval.EstMale ? 1 : 0));
-                    cmd.Parameters.AddWithValue("@pere", unCheval.Pere.Trim());
-                    cmd.Parameters.AddWithValue("@mere", unCheval.Mere.Trim());
-                    cmd.Parameters.AddWithValue("@couleur", unCheval.IdCouleur);
-                    cmd.Parameters.AddWithValue("@spec", unCheval.IdSpecialite);
-                    cmd.Parameters.AddWithValue("@proprio", unCheval.IdProprietaire);
-                    cmd.Parameters.AddWithValue("@ent", unCheval.IdEntraineur);
-                    return (int)cmd.ExecuteScalar();
-                }
-            }
-            catch (SqlException ex)
-            {
-                if (ex.Number == 547) throw ReferenceRefusee(ex);   // clé étrangère refusée
-                throw;
+                // Le nombre de places doit couvrir les engagements déjà enregistrés.
+                cmd.CommandText = "SELECT COUNT(*) FROM dbo.engager WHERE id_course = @id";
+                cmd.Parameters.AddWithValue("@id", course.Id);
+                int nbEngages = (int)cmd.ExecuteScalar();
+                if (course.NbChevaux < nbEngages)
+                    throw new RegleMetierException("Il y a déjà " + nbEngages + " chevaux engagés dans cette course.");
+
+                cmd.CommandText = @"UPDATE dbo.course
+                                    SET libelle_course = @nom, date_course = @date,
+                                        id_hyppodrome = @hippodrome,
+                                        nb_chevaux_autorises_course = @nbChevaux,
+                                        sexe_condition_course = @sexe,
+                                        age_min_condition_course = @ageMin,
+                                        age_max_condition_course = @ageMax,
+                                        premiere_allocation = @premiere,
+                                        deuxieme_allocation = @deuxieme,
+                                        troisieme_allocation = @troisieme,
+                                        quatrieme_allocation = @quatrieme,
+                                        cinquieme_allocation = @cinquieme
+                                    WHERE id_course = @id";
+
+                cmd.Parameters.AddWithValue("@nom", course.Nom);
+                cmd.Parameters.AddWithValue("@date", course.Date);
+                cmd.Parameters.AddWithValue("@hippodrome", course.IdHyppodrome);
+                cmd.Parameters.AddWithValue("@nbChevaux", course.NbChevaux);
+
+                // Une condition laissée vide correspond à NULL dans SQL Server.
+                cmd.Parameters.AddWithValue("@sexe", string.IsNullOrEmpty(course.Sexe) ? (object)DBNull.Value : course.Sexe);
+                cmd.Parameters.AddWithValue("@ageMin", (object)course.AgeMin ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@ageMax", (object)course.AgeMax ?? DBNull.Value);
+
+                cmd.Parameters.AddWithValue("@premiere", course.PremiereAllocation);
+                cmd.Parameters.AddWithValue("@deuxieme", course.DeuxiemeAllocation);
+                cmd.Parameters.AddWithValue("@troisieme", course.TroisiemeAllocation);
+                cmd.Parameters.AddWithValue("@quatrieme", course.QuatriemeAllocation);
+                cmd.Parameters.AddWithValue("@cinquieme", course.CinquiemeAllocation);
+
+                if (cmd.ExecuteNonQuery() == 0)
+                    throw new RegleMetierException("Cette course n'existe plus.");
             }
         }
-
-        // Cette méthode modifie un cheval passé en paramètre dans la BD
-        public void Modifier(Cheval unCheval)
-        {
-            try
-            {
-                using (SqlConnection cn = db.Ouvrir())
-                using (SqlCommand cmd = cn.CreateCommand())
-                {
-                    cmd.CommandText = @"UPDATE dbo.cheval SET nom_cheval = @nom, date_naissance_cheval = @date,
-                    sexe_cheval = @sexe, nom_pere_cheval = @pere, nom_mere_cheval = @mere,
-                    id_couleur = @couleur, id_specialite = @spec, id_proprietaire = @proprio,
-                    id_entraineur = @ent
-                    WHERE id_cheval = @id";
-                    cmd.Parameters.AddWithValue("@nom", unCheval.Nom.Trim());
-                    cmd.Parameters.AddWithValue("@date", unCheval.Naissance.Date);
-                    cmd.Parameters.AddWithValue("@sexe", (byte)(unCheval.EstMale ? 1 : 0));
-                    cmd.Parameters.AddWithValue("@pere", unCheval.Pere.Trim());
-                    cmd.Parameters.AddWithValue("@mere", unCheval.Mere.Trim());
-                    cmd.Parameters.AddWithValue("@couleur", unCheval.IdCouleur);
-                    cmd.Parameters.AddWithValue("@spec", unCheval.IdSpecialite);
-                    cmd.Parameters.AddWithValue("@proprio", unCheval.IdProprietaire);
-                    cmd.Parameters.AddWithValue("@ent", unCheval.IdEntraineur);
-                    cmd.Parameters.AddWithValue("@id", unCheval.Id);
-                    if (cmd.ExecuteNonQuery() == 0)                 // on attend exactement une ligne
-                        throw new RegleMetierException("Ce cheval n'existe plus. La liste va être actualisée.");
-                }
-            }
-            catch (SqlException ex)
-            {
-                if (ex.Number == 547) throw ReferenceRefusee(ex);
-                throw;
-            }
-        }*/
 
         public void Supprimer(int id)
         {

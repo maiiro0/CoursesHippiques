@@ -55,57 +55,38 @@ namespace CoursesBLL
             return Courses().Lire(id);
         }
 
-        public static List<Choix> Hyppodrome()
+        // La liste déroulante affiche les hippodromes enregistrés en base.
+        public static List<Choix> Hippodromes()
         {
-            return Referentiel().Specialites();
+            return Referentiel().Hippodromes();
         }
 
-        /*
+        // TODO Ajout : regrouper les contrôles ci-dessous dans VerifierCourse, comme pour les chevaux.
+        // Créer ici CreerCourse(Course c) et appeler VerifierCourse dans les deux méthodes.
+        // CreerCourse renverra l’identifiant obtenu avec Courses().Ajouter(c).
 
-        // Méthode qui renvoi l’objet Cheval en l'ajoutant à la
-        // BD avec la méthode Ajouter de la DAL
-        public static int CreerCheval(Cheval c)
+        // On vérifie la saisie avant de transmettre la course au dépôt.
+        public static void ModifierCourse(Course c)
         {
-            string nom = (c.Nom ?? "").Trim();
-            string pere = (c.Pere ?? "").Trim();
-            string mere = (c.Mere ?? "").Trim();
+            if (string.IsNullOrWhiteSpace(c.Nom) || c.Nom.Length > 50)
+                throw new RegleMetierException("Le libellé est obligatoire (50 caractères maximum).", "Nom");
+            if (c.IdHyppodrome <= 0)
+                throw new RegleMetierException("Choisissez un hippodrome.", "Hippodrome");
+            if (c.NbChevaux <= 0)
+                throw new RegleMetierException("La course doit accepter au moins un cheval.", "NbChevaux");
 
-            if (nom.Length == 0 || nom.Length > 50)
-                throw new RegleMetierException("Le nom est obligatoire (50 caractères maximum).", "Nom");
-            if (c.Naissance.Date > DateTime.Today)
-                throw new RegleMetierException("La naissance ne peut pas être dans le futur.", "Naissance");
-            if (pere.Length == 0 || pere.Length > 50)
-                throw new RegleMetierException("Le nom du père est obligatoire (50 caractères maximum).", "Pere");
-            if (mere.Length == 0 || mere.Length > 50)
-                throw new RegleMetierException("Le nom de la mère est obligatoire (50 caractères maximum).", "Mere");
-            if (c.IdCouleur <= 0) throw new RegleMetierException("Choisissez une couleur.", "Couleur");
-            if (c.IdSpecialite <= 0) throw new RegleMetierException("Choisissez une spécialité.", "Specialite");
-            if (c.IdProprietaire <= 0) throw new RegleMetierException("Choisissez un propriétaire.", "Proprietaire");
-            if (c.IdEntraineur <= 0) throw new RegleMetierException("Choisissez un entraîneur.", "Entraineur");
-            return Chevaux().Ajouter(c);
-        }
-        // Méthode qui modifie un cheval avec la méthode Modifier de la DAL
-        public static void ModifierCheval(Cheval c)
-        {
-            string nom = (c.Nom ?? "").Trim();
-            string pere = (c.Pere ?? "").Trim();
-            string mere = (c.Mere ?? "").Trim();
+            // Une course peut être ouverte à tous, sans limite d'âge.
+            if (c.AgeMin < 0 || c.AgeMax < 0)
+                throw new RegleMetierException("Les âges ne peuvent pas être négatifs.");
+            if (c.AgeMin > c.AgeMax)
+                throw new RegleMetierException("L'âge minimum ne peut pas dépasser l'âge maximum.");
+            if (c.PremiereAllocation < 0 || c.DeuxiemeAllocation < 0 || c.TroisiemeAllocation < 0
+                || c.QuatriemeAllocation < 0 || c.CinquiemeAllocation < 0)
+                throw new RegleMetierException("Les allocations ne peuvent pas être négatives.");
 
-            if (nom.Length == 0 || nom.Length > 50)
-                throw new RegleMetierException("Le nom est obligatoire (50 caractères maximum).", "Nom");
-            if (c.Naissance.Date > DateTime.Today)
-                throw new RegleMetierException("La naissance ne peut pas être dans le futur.", "Naissance");
-            if (pere.Length == 0 || pere.Length > 50)
-                throw new RegleMetierException("Le nom du père est obligatoire (50 caractères maximum).", "Pere");
-            if (mere.Length == 0 || mere.Length > 50)
-                throw new RegleMetierException("Le nom de la mère est obligatoire (50 caractères maximum).", "Mere");
-            if (c.IdCouleur <= 0) throw new RegleMetierException("Choisissez une couleur.", "Couleur");
-            if (c.IdSpecialite <= 0) throw new RegleMetierException("Choisissez une spécialité.", "Specialite");
-            if (c.IdProprietaire <= 0) throw new RegleMetierException("Choisissez un propriétaire.", "Proprietaire");
-            if (c.IdEntraineur <= 0) throw new RegleMetierException("Choisissez un entraîneur.", "Entraineur");
-            Chevaux().Modifier(c);
+            Courses().Modifier(c);
         }
-        */
+
         // On transmet au dépôt l’identifiant de la course sélectionnée.
         public static void SupprimerCourse(int id)
         {
