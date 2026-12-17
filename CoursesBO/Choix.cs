@@ -9,7 +9,19 @@ namespace CoursesBO
 {
     public class Choix
     {
-        public int Id { get; set; }
-        public string Libelle { get; set; }
+        private int id;
+        private string libelle;
+
+        public int Id
+        {
+            get { return id; }
+            set { id = value; }
+        }
+
+        public string Libelle
+        {
+            get { return libelle; }
+            set { libelle = value; }
+        }
     }
 }

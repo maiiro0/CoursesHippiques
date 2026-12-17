@@ -12,11 +12,47 @@ namespace CoursesBO
     /// - Formulaires (GUI) : pour afficher et saisir les données
     public class Entraineur
     {
-        public int Id { get; set; }
-        public string Nom { get; set; }
-        public string Prenom { get; set; }
-        public string Localisation { get; set; }
-        public DateTime Naissance { get; set; }
-        public string Civilite { get; set; }
+        private int id;
+        private string nom;
+        private string prenom;
+        private string localisation;
+        private DateTime naissance;
+        private string civilite;
+
+        public int Id
+        {
+            get { return id; }
+            set { id = value; }
+        }
+
+        public string Nom
+        {
+            get { return nom; }
+            set { nom = value; }
+        }
+
+        public string Prenom
+        {
+            get { return prenom; }
+            set { prenom = value; }
+        }
+
+        public string Localisation
+        {
+            get { return localisation; }
+            set { localisation = value; }
+        }
+
+        public DateTime Naissance
+        {
+            get { return naissance; }
+            set { naissance = value; }
+        }
+
+        public string Civilite
+        {
+            get { return civilite; }
+            set { civilite = value; }
+        }
     }
 }

@@ -7,7 +7,13 @@ namespace CoursesGUI
     public partial class Form1 : Form
     {
         // Program lit cette valeur après la fermeture du menu. Par défaut, la croix la laisse à false.
-        public bool ReconnexionDemandee { get; private set; }
+        private bool reconnexionDemandee;
+
+        public bool ReconnexionDemandee
+        {
+            get { return reconnexionDemandee; }
+            set { reconnexionDemandee = value; }
+        }
 
         public Form1()
         {

@@ -9,8 +9,19 @@ namespace CoursesBO
 {
     public class RegleMetierException : Exception
     {
-        public string Champ { get; private set; }       // "Nom", "Pere"... ou null
+        // Nom du champ à corriger, ou null si la règle concerne toute la fiche.
+        private string champ;
+
+        public string Champ
+        {
+            get { return champ; }
+            set { champ = value; }
+        }
+
         public RegleMetierException(string message, string champ = null, Exception interne = null)
-            : base(message, interne) { Champ = champ; }
+            : base(message, interne)
+        {
+            Champ = champ;
+        }
     }
 }
